@@ -51,7 +51,7 @@
         "ignoreStrings": true,
         "tabWidth": 1
     }],
-    "linebreak-style": [2, "windows"],
+    "linebreak-style": 0,
     "react/function-component-definition": [
       2,
       {
