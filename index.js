@@ -380,7 +380,11 @@ module.exports = [
 			'react/jsx-no-useless-fragment': 2,
 			'no-plusplus': ['error', { allowForLoopAfterthoughts: true }],
 			'@stylistic/comma-dangle': [2, 'only-multiline'],
-			'@stylistic/space-before-function-paren': [2, 'never'],
+			// `catch: 'ignore'`: @stylistic 5 also checks `catch (e)`, which core ESLint 8 never did and which
+			// conflicts with keyword-spacing (`catch (`).
+			'@stylistic/space-before-function-paren': [2, {
+				anonymous: 'never', named: 'never', asyncArrow: 'never', catch: 'ignore'
+			}],
 			'@stylistic/multiline-ternary': [2, 'never']
 		}
 	}
