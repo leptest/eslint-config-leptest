@@ -9,8 +9,14 @@ const compat = require('eslint-plugin-compat');
 const n = require('eslint-plugin-n');
 const promise = require('eslint-plugin-promise');
 const globals = require('globals');
+const legacy8xRules = require('./rules/legacy-8x');
 
 module.exports = [
+	// Lint JSX and TypeScript files too: `eslint .` replaces 8.x's `eslint --ext .js,.jsx,.ts,.tsx .`.
+	{
+		name: 'leptest/files',
+		files: ['**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}'],
+	},
 	js.configs.recommended,
 	...tseslint.configs.strict,
 	...tseslint.configs.stylistic,
@@ -20,6 +26,11 @@ module.exports = [
 	jsxA11y.flatConfigs.recommended,
 	importPlugin.flatConfigs.recommended,
 	compat.configs['flat/recommended'],
+	// airbnb/standard rules from 8.x that the presets above don't cover (see rules/legacy-8x.js).
+	{
+		name: 'leptest/legacy-8x',
+		rules: legacy8xRules,
+	},
 	{
 		plugins: {
 			'@stylistic': stylistic,
@@ -30,8 +41,10 @@ module.exports = [
 			parser: tseslint.parser,
 			ecmaVersion: 2022,
 			sourceType: 'module',
+			// 8.x had env browser + node (node via airbnb/standard).
 			globals: {
 				...globals.browser,
+				...globals.node,
 			},
 			parserOptions: {
 				ecmaFeatures: {
@@ -353,7 +366,10 @@ module.exports = [
 				ignoreStrings: true,
 				tabWidth: 1
 			}],
-			'@stylistic/linebreak-style': [2, 'windows'],
+			// Line endings are left to git (.gitattributes) and the editor (.editorconfig):
+			// 'windows' gave false errors on every LF checkout, and 'unix' would do the
+			// same on a Windows checkout with core.autocrlf=true.
+			'@stylistic/linebreak-style': 'off',
 			'react/function-component-definition': [
 				2,
 				{
@@ -364,7 +380,11 @@ module.exports = [
 			'react/jsx-no-useless-fragment': 2,
 			'no-plusplus': ['error', { allowForLoopAfterthoughts: true }],
 			'@stylistic/comma-dangle': [2, 'only-multiline'],
-			'@stylistic/space-before-function-paren': [2, 'never'],
+			// `catch: 'ignore'`: @stylistic 5 also checks `catch (e)`, which core ESLint 8 never did and which
+			// conflicts with keyword-spacing (`catch (`).
+			'@stylistic/space-before-function-paren': [2, {
+				anonymous: 'never', named: 'never', asyncArrow: 'never', catch: 'ignore'
+			}],
 			'@stylistic/multiline-ternary': [2, 'never']
 		}
 	}
