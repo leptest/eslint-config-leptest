@@ -353,7 +353,10 @@ module.exports = [
 				ignoreStrings: true,
 				tabWidth: 1
 			}],
-			'@stylistic/linebreak-style': [2, 'windows'],
+			// Line endings are left to git (.gitattributes) and the editor (.editorconfig):
+			// 'windows' gave false errors on every LF checkout, and 'unix' would do the
+			// same on a Windows checkout with core.autocrlf=true.
+			'@stylistic/linebreak-style': 'off',
 			'react/function-component-definition': [
 				2,
 				{
