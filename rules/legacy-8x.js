@@ -70,7 +70,7 @@ module.exports = {
 	'import/no-absolute-path': ['error', { esmodule: true, commonjs: true, amd: false }],
 	'import/no-cycle': ['error', { maxDepth: '∞', ignoreExternal: false, allowUnsafeDynamicCyclicDependency: false, disableScc: false }],
 	'import/no-dynamic-require': ['error'],
-	'import/no-extraneous-dependencies': ['error', { devDependencies: ['test/**', 'tests/**', 'spec/**', '**/__tests__/**', '**/__mocks__/**', 'test.{js,jsx}', 'test-*.{js,jsx}', '**/*{.,_}{test,spec}.{js,jsx}', '**/jest.config.js', '**/jest.setup.js', '**/vue.config.js', '**/webpack.config.js', '**/webpack.config.*.js', '**/rollup.config.js', '**/rollup.config.*.js', '**/gulpfile.js', '**/gulpfile.*.js', '**/Gruntfile{,.js}', '**/protractor.conf.js', '**/protractor.conf.*.js', '**/karma.conf.js', '**/.eslintrc.js'], optionalDependencies: false }],
+	'import/no-extraneous-dependencies': ['error', { devDependencies: ['test/**', 'tests/**', 'spec/**', '**/__tests__/**', '**/__mocks__/**', 'test.{js,jsx}', 'test-*.{js,jsx}', '**/*{.,_}{test,spec}.{js,jsx}', '**/jest.config.js', '**/jest.setup.js', '**/vue.config.js', '**/webpack.config.js', '**/webpack.config.*.js', '**/rollup.config.js', '**/rollup.config.*.js', '**/gulpfile.js', '**/gulpfile.*.js', '**/Gruntfile{,.js}', '**/protractor.conf.js', '**/protractor.conf.*.js', '**/karma.conf.js', '**/.eslintrc.js', '**/eslint.config.{js,mjs,cjs,ts,mts,cts}'], optionalDependencies: false }],
 	'import/no-import-module-exports': ['error', { exceptions: [] }],
 	'import/no-relative-packages': ['error'],
 	'import/no-unresolved': ['error', { commonjs: true, caseSensitive: true, caseSensitiveStrict: false }],
