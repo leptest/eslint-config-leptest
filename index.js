@@ -9,8 +9,14 @@ const compat = require('eslint-plugin-compat');
 const n = require('eslint-plugin-n');
 const promise = require('eslint-plugin-promise');
 const globals = require('globals');
+const legacy8xRules = require('./rules/legacy-8x');
 
 module.exports = [
+	// Lint JSX and TypeScript files too: `eslint .` replaces 8.x's `eslint --ext .js,.jsx,.ts,.tsx .`.
+	{
+		name: 'leptest/files',
+		files: ['**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}'],
+	},
 	js.configs.recommended,
 	...tseslint.configs.strict,
 	...tseslint.configs.stylistic,
@@ -20,6 +26,11 @@ module.exports = [
 	jsxA11y.flatConfigs.recommended,
 	importPlugin.flatConfigs.recommended,
 	compat.configs['flat/recommended'],
+	// airbnb/standard rules from 8.x that the presets above don't cover (see rules/legacy-8x.js).
+	{
+		name: 'leptest/legacy-8x',
+		rules: legacy8xRules,
+	},
 	{
 		plugins: {
 			'@stylistic': stylistic,
@@ -30,8 +41,10 @@ module.exports = [
 			parser: tseslint.parser,
 			ecmaVersion: 2022,
 			sourceType: 'module',
+			// 8.x had env browser + node (node via airbnb/standard).
 			globals: {
 				...globals.browser,
+				...globals.node,
 			},
 			parserOptions: {
 				ecmaFeatures: {

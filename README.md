@@ -78,7 +78,6 @@ export default [
    module.exports = [
    	...leptest,
    	{
-   		languageOptions: { globals: { ...globals.node } },
    		rules: { 'no-plusplus': 'off' },
    	},
    	{
@@ -92,17 +91,36 @@ export default [
    | `.eslintrc` | flat config |
    |---|---|
    | `"extends": [...]` | spread the array: `...leptest` |
-   | `"env": { "node": true }` | `languageOptions.globals: { ...globals.node }` (needs `globals` in devDependencies) |
+   | `"env": { "browser": true, "node": true }` | nothing: browser and Node globals are already included |
+   | `"env": { "jest": true }` (and other envs) | `languageOptions.globals: { ...globals.jest }` (add `globals` to devDependencies) |
    | `"parserOptions": { "ecmaVersion", "sourceType" }` | `languageOptions.ecmaVersion` / `sourceType`. The config already uses `2022` / `module` |
    | `"overrides": [{ "files": ... }]` | another object in the array with `files` |
    | `.eslintignore` | an object with only `ignores: [...]`. Delete `.eslintignore` |
    | `"plugins"` / `"parser"` | not needed for anything this config already loads |
 
-3. Update scripts: `eslint --ext .js,.jsx .` becomes `eslint .`. Flat config lints `*.js`, `*.mjs` and `*.cjs` by default;
-   for `.jsx`/`.ts`/`.tsx`, add a `{ files: ['**/*.{js,jsx,ts,tsx}'] }` entry as this repo's own `eslint.config.mjs` does.
-4. Rule names: formatting rules moved to `@stylistic/*`, for example `indent` -> `@stylistic/indent` and
-   `max-len` -> `@stylistic/max-len`. Overrides of the old core names no longer do anything, so rename them.
+3. Update scripts: `eslint --ext .js,.jsx .` becomes `eslint .`. The config already includes
+   `**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}`, so `.jsx`/`.ts`/`.tsx` files are linted without `--ext`.
+4. Rule names in your overrides:
+   - Formatting rules moved to `@stylistic/*`, for example `indent` -> `@stylistic/indent`, `max-len` ->
+     `@stylistic/max-len` and `quotes` -> `@stylistic/quotes`.
+   - These core rules are replaced by their typescript-eslint versions: `no-use-before-define`, `no-shadow`,
+     `default-param-last`, `no-loop-func`, `no-redeclare`, `no-dupe-class-members`, `no-unused-vars`,
+     `no-unused-expressions`, `no-array-constructor` and `no-useless-constructor`. Override
+     `@typescript-eslint/<name>` instead.
+   - `node/*` rules are now `n/*`.
+   An override that uses an old name no longer changes anything (or turns the old rule back on alongside the new one).
    Babel-specific `parserOptions` (`requireConfigFile`, `babelOptions`) can be dropped: the parser is
    typescript-eslint's, which handles JSX itself.
-5. Run `npx eslint .` and compare it with your old output. 9.x uses newer majors of several plugins
-   (react-hooks 7, n 18, promise 7, compat 7), so expect some new findings.
+5. Run `npx eslint .` and compare it with your old output. The rule set matches 8.x
+   (`rules/legacy-8x.js` carries over the airbnb/standard rules that have no flat-config preset), except:
+   - `react/react-in-jsx-scope` is off. The config uses the React 17+ JSX transform
+     (`react.configs.flat['jsx-runtime']`), but `react/jsx-uses-react` stays on, so an existing `import React` is
+     not reported as unused.
+   - `lines-around-directive` is gone: ESLint 9 deprecated it, and nothing replaces it.
+   - In `.ts`/`.tsx` files, typescript-eslint turns off core rules that the TypeScript compiler already checks
+     (`no-undef`, `no-dupe-keys` and others).
+   - New in 9.x, from the newer plugin majors: react-hooks 7's React Compiler rules (`react-hooks/purity`,
+     `react-hooks/refs`, `react-hooks/set-state-in-effect`, and others), ESLint 9's `no-constant-binary-expression`,
+     `no-unused-private-class-members` and `no-empty-static-block`, `react/jsx-key`, `react/display-name`,
+     `import/default` and `import/namespace`.
+   - Globals are browser + Node, as in 8.x (`env.browser` and `env.node`).
