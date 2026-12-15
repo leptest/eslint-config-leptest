@@ -31,7 +31,7 @@ const COMBOS = {
 	strict: [...leptest.base, ...leptest.strict],
 	style: [...leptest.base, ...leptest.react, ...leptest.style],
 	prettier: [...leptest.base, ...leptest.react, ...leptest.prettier],
-	'node-strict-prettier': [...leptest.base, ...leptest.node, ...leptest.test, ...leptest.strict, ...leptest.prettier],
+	'node-strict-prettier': [...leptest.base, ...leptest.node, ...leptest.test, ...leptest.strict, ...leptest.strictNode, ...leptest.prettier],
 };
 
 const FILES = ['file.js', 'file.cjs', 'file.jsx', 'file.ts', 'file.tsx', 'file.test.ts'];
@@ -188,6 +188,56 @@ describe('no deprecated rules', () => {
 	}
 });
 
+describe('strict', () => {
+	const STRICT = COMBOS['node-strict-prettier'];
+	const METRICS = ['complexity', 'max-depth', 'max-lines', 'max-statements', 'sonarjs/cognitive-complexity'];
+	const level = (value) => (Array.isArray(value) ? value[0] : value);
+
+	it('lints JS, TS and a test file without crashing', async() => {
+		const results = await eslintFor(STRICT).lintFiles(['strict']);
+		assert.equal(results.length, 4);
+		for (const result of results) {
+			assert.deepEqual(result.messages.filter((m) => m.fatal || !m.ruleId), [], result.filePath);
+		}
+	});
+
+	it('only the size and complexity metrics warn', async() => {
+		for (const [file, rules] of Object.entries(await resolvedRulesByFile(STRICT, FILES))) {
+			const warns = Object.entries(rules).filter(([, value]) => [1, 'warn'].includes(level(value))).map(([rule]) => rule);
+			const expected = file === 'file.test.ts' ? METRICS.filter((rule) => !rule.startsWith('max-l') && rule !== 'max-statements') : METRICS;
+			assert.deepEqual(warns.toSorted(), expected.toSorted(), file);
+		}
+	});
+
+	it('keeps type-aware rules off JS files', async() => {
+		const definitions = ruleDefinitions(STRICT);
+		const rules = await resolvedRules(STRICT, 'file.js');
+		// naming-convention needs types only for its `types` option, which leptest does not use.
+		const typed = Object.keys(rules).filter((rule) => rule !== '@typescript-eslint/naming-convention' && definitions.get(rule)?.meta?.docs?.requiresTypeChecking);
+		assert.deepEqual(typed, []);
+	});
+
+	it('applies the recorded decisions', async() => {
+		const rules = await resolvedRules(STRICT, 'file.ts');
+		for (const rule of ['functional/no-loop-statements', 'functional/functional-parameters', 'functional/prefer-tacit', 'import-x/order', '@typescript-eslint/no-unused-vars']) {
+			assert.equal(rules[rule], undefined, rule);
+		}
+		for (const rule of ['functional/no-mixed-types', 'functional/readonly-type', 'regexp/no-super-linear-move', '@eslint-community/eslint-comments/require-description', 'unused-imports/no-unused-vars', 'simple-import-sort/imports']) {
+			assert.equal(level(rules[rule]), 'error', rule);
+		}
+		assert.ok(rules['no-restricted-syntax'].some((entry) => entry.selector === 'TSEnumDeclaration'));
+		assert.ok(rules['no-restricted-syntax'].some((entry) => entry.selector === 'ForInStatement'));
+		assert.deepEqual(rules['@typescript-eslint/no-use-before-define'][1], { functions: false, classes: false, variables: true });
+	});
+
+	it('relaxes the URL and promise rules in tests', async() => {
+		const rules = await resolvedRules(STRICT, 'file.test.ts');
+		for (const rule of ['promise/avoid-new', '@microsoft/sdl/no-insecure-url', 'sonarjs/no-clear-text-protocols']) {
+			assert.equal(rules[rule], undefined, rule);
+		}
+	});
+});
+
 describe('the default export', () => {
 	it('is a complete config that lints .js, .jsx, .ts and .tsx', async() => {
 		const byFile = await resolvedRulesByFile([...leptest], ['file.js', 'file.jsx', 'file.ts', 'file.tsx']);
@@ -197,7 +247,7 @@ describe('the default export', () => {
 	});
 
 	it('exposes every preset', () => {
-		for (const preset of ['base', 'react', 'next', 'node', 'test', 'strict', 'style', 'prettier', 'recommended']) {
+		for (const preset of ['base', 'react', 'next', 'node', 'test', 'strict', 'strictNode', 'style', 'prettier', 'recommended']) {
 			assert.ok(Array.isArray(leptest[preset]), preset);
 		}
 	});

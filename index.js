@@ -6,7 +6,7 @@
  *
  * Every preset is an array of flat-config objects, each scoped by `files`, so it only
  * reaches the files it was written for. Order: base first, then the runtime presets
- * (react, next, node), then test and strict, then style OR prettier last.
+ * (react, next, node), then test, then strict (and strictNode after node), then style OR prettier last.
  */
 import { base } from './configs/base.js';
 import { scope, scopeDefault, ALL_FILES, CJS_FILES, DEV_FILES, JSX_FILES, JS_FILES, TEST_FILES, TS_FILES } from './configs/files.js';
@@ -14,7 +14,7 @@ import { next } from './configs/next.js';
 import { node } from './configs/node.js';
 import { prettier } from './configs/prettier.js';
 import { react } from './configs/react.js';
-import { strict } from './configs/strict.js';
+import { strict, strictNode } from './configs/strict.js';
 import { style } from './configs/style.js';
 import { test } from './configs/test.js';
 
@@ -28,6 +28,7 @@ export {
 	prettier,
 	react,
 	strict,
+	strictNode,
 	style,
 	test,
 	scope,
@@ -54,9 +55,10 @@ const leptest = Object.assign([...recommended], {
 	react,
 	recommended,
 	strict,
+	strictNode,
 	style,
 	test,
-	configs: { base, next, node, prettier, react, recommended, strict, style, test },
+	configs: { base, next, node, prettier, react, recommended, strict, strictNode, style, test },
 	files: { ALL_FILES, CJS_FILES, DEV_FILES, JSX_FILES, JS_FILES, TEST_FILES, TS_FILES },
 	scope,
 	scopeDefault,

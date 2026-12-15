@@ -28,6 +28,24 @@ import {
 	scopeDefault,
 } from './files.js';
 
+// Shared with the strict tier, which extends both lists (rule options do not merge across config objects).
+export const restrictedSyntax = [{
+	selector: 'ForInStatement',
+	message: 'for..in loops iterate over the entire prototype chain. Use Object.{keys,values,entries} instead.',
+}, {
+	selector: 'LabeledStatement',
+	message: 'Labels are a form of GOTO; using them makes code confusing and hard to maintain.',
+}, {
+	selector: 'WithStatement',
+	message: '`with` is disallowed in strict mode because it makes code impossible to predict and optimize.',
+}];
+
+export const namingConvention = [
+	{ selector: 'variable', format: ['camelCase', 'PascalCase', 'UPPER_CASE'] },
+	{ selector: 'function', format: ['camelCase', 'PascalCase'] },
+	{ selector: 'typeLike', format: ['PascalCase'] },
+];
+
 const coreRules = {
 	// Possible problems: options leptest 8.4.0 had and v9.0.0 weakened.
 	'array-callback-return': ['error', { allowImplicit: false }],
@@ -144,16 +162,7 @@ const coreRules = {
 	'operator-assignment': ['error', 'always'],
 	'prefer-exponentiation-operator': 'error',
 	'prefer-object-spread': 'error',
-	'no-restricted-syntax': ['error', {
-		selector: 'ForInStatement',
-		message: 'for..in loops iterate over the entire prototype chain. Use Object.{keys,values,entries} instead.',
-	}, {
-		selector: 'LabeledStatement',
-		message: 'Labels are a form of GOTO; using them makes code confusing and hard to maintain.',
-	}, {
-		selector: 'WithStatement',
-		message: '`with` is disallowed in strict mode because it makes code impossible to predict and optimize.',
-	}],
+	'no-restricted-syntax': ['error', ...restrictedSyntax],
 };
 
 // Core rules with a TypeScript-aware twin: the twin runs on every file (it also works on JS).
@@ -168,7 +177,7 @@ const tsTwinRules = {
 	'@typescript-eslint/no-redeclare': 'error',
 	'no-dupe-class-members': 'off',
 	'@typescript-eslint/no-dupe-class-members': 'error',
-	'@typescript-eslint/naming-convention': ['error', { selector: 'variable', format: ['camelCase', 'PascalCase', 'UPPER_CASE'] }, { selector: 'function', format: ['camelCase', 'PascalCase'] }, { selector: 'typeLike', format: ['PascalCase'] }],
+	'@typescript-eslint/naming-convention': ['error', ...namingConvention],
 };
 
 // Type-aware twins that replace core rules on TS files.

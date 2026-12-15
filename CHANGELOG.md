@@ -20,6 +20,12 @@ The 9.x line is a flat-config rewrite. 9.0.0 was never published; this is its fi
 - Type-aware linting: typescript-eslint strictTypeChecked + stylisticTypeChecked on TS files.
 - Every rule is an error; upstream warnings are raised to errors.
 
+### Added
+
+- `strict` and `strictNode`: the eslint-config-hardcore 49 rule set as an opt-in tier, with the
+  FP rules that do not fit removed, size/complexity metrics as warnings, enums banned, required
+  disable reasons, and secure-coding / node-security rules. See the README.
+
 ### Restored from 8.4.0 (lost in the unpublished 9.0.0 port)
 
 - 19 rules: dot-notation, no-await-in-loop, no-inner-declarations, no-promise-executor-return,

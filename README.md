@@ -45,13 +45,41 @@ a preset only reaches the files it was written for. Narrow one further with
 | `next` | @next/eslint-plugin-next core-web-vitals | all JS/TS |
 | `node` | eslint-plugin-n, eslint-plugin-security, Node globals. Opt-in only | all JS/TS |
 | `test` | @vitest/eslint-plugin and test relaxations | test files |
-| `strict` | the maximum tier, ported from eslint-config-hardcore. Opt-in | all JS/TS |
+| `strict` | the maximum tier, ported from eslint-config-hardcore 49: sonarjs, unicorn, perfectionist, functional (the low-friction rules), simple-import-sort, unused-imports, @html-eslint, Microsoft SDL, no-unsanitized, secure-coding and more. Opt-in | all JS/TS |
+| `strictNode` | the strict tier's Node rules: more eslint-plugin-n, and node-security's crypto, command and stream rules. Use after `node` and `strict` | all JS/TS |
 | `style` | the leptest house style through @stylistic: tabs, stroustrup, single quotes, max-len 120 | all JS/TS |
 | `prettier` | eslint-config-prettier, then the checks Prettier does not make (curly all, comment spacing, JSX self-closing) | all JS/TS |
 
-Order: `base`, then `react`/`next`/`node`, then `test`, `strict`, then `style` **or**
+Order: `base`, then `react`/`next`/`node`, then `test`, `strict` (+ `strictNode`), then `style` **or**
 `prettier` last. Every rule is an error; leptest does not use warnings (the strict tier's
 size and complexity limits are the one exception).
+
+## The strict tier
+
+```js
+export default [
+	...leptest.base, ...leptest.node, ...leptest.test,
+	...leptest.strict, ...leptest.strictNode,
+	...leptest.prettier,
+];
+```
+
+What it changes from hardcore:
+
+- **Functional**: `no-loop-statements`, `functional-parameters` and `prefer-tacit` are off;
+  `readonly-type`, `prefer-property-signatures`, `no-mixed-types` and `no-promise-reject` stay.
+- **Metrics warn**: complexity 20, cognitive complexity 25, max-statements 40, max-lines 800,
+  max-depth 6. Fix them in their own PRs; every other rule is an error.
+- **Naming**: base's naming-convention plus no single-letter type parameters (`T` becomes
+  `TItem`). Enums are banned (`no-restricted-syntax`), in favour of unions or `as const`.
+- **Imports**: simple-import-sort replaces `import-x/order`; unused-imports replaces
+  `no-unused-vars`. `import-x/no-unused-modules` is on: add your entry points to its
+  `ignoreExports`.
+- **Disables**: every `eslint-disable` needs a `-- reason`.
+- **Tests**: `promise/avoid-new`, the insecure-URL rules and the file-size metrics are off.
+- Dropped as dead, deprecated or replaced: total-functions, etc-misc, no-explicit-type-exports,
+  @shopify, compat (it is in `react`), and hardcore's @stylistic rules (formatting is `style`
+  or Prettier).
 
 ## Type-aware linting
 
