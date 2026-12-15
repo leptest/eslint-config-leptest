@@ -23,6 +23,13 @@ export const test = name('test', asErrors([
 			'vitest/valid-expect': 'error',
 			// Tests assert on known fixtures; these rules only add noise there.
 			'@typescript-eslint/no-non-null-assertion': 'off',
+			// Async mocks that satisfy a promise-returning interface without awaiting,
+			// no-op stubs, and steps that must run in order are the idiom in tests.
+			'@typescript-eslint/require-await': 'off',
+			'require-await': 'off',
+			'@typescript-eslint/no-empty-function': 'off',
+			'no-empty-function': 'off',
+			'no-await-in-loop': 'off',
 			'@typescript-eslint/unbound-method': 'off',
 			'max-classes-per-file': 'off',
 			'no-console': 'off',

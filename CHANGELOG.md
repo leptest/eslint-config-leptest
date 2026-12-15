@@ -33,6 +33,10 @@ The 9.x line is a flat-config rewrite. 9.0.0 was never published; this is its fi
   without `"type": "module"` every file, TS included, was parsed as CommonJS.
 - `@typescript-eslint/no-redeclare` skips built-in globals: `import { it } from 'vitest'` is
   not a redeclaration of the test global.
+- `test` turns off `require-await`, `no-empty-function` (both the core and typescript-eslint
+  forms) and `no-await-in-loop` in test files. Measured on universe's packages, 724 of 1,372
+  test-file errors were async mocks that satisfy a promise-returning interface, no-op stubs
+  and steps that must run in order. Source files keep all three.
 
 ### Restored from 8.4.0 (lost in the unpublished 9.0.0 port)
 

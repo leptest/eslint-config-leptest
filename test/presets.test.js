@@ -197,6 +197,22 @@ describe('test globals', () => {
 		const rules = await resolvedRules(COMBOS.test, 'file.test.ts');
 		assert.deepEqual(rules['@typescript-eslint/no-redeclare'], ['error', { builtinGlobals: false }]);
 	});
+
+	it('test files may use async mocks, no-op stubs and sequential awaits; source files may not', async() => {
+		const relaxed = ['@typescript-eslint/require-await', '@typescript-eslint/no-empty-function', 'no-await-in-loop'];
+		const severity = (entry) => [entry ?? 'off'].flat()[0];
+		const combos = [COMBOS.test, COMBOS['node-strict-prettier']];
+		const resolved = await Promise.all(combos.map(async(combo) => [
+			await resolvedRules(combo, 'file.test.ts'),
+			await resolvedRules(combo, 'file.ts'),
+		]));
+		for (const [inTest, inSource] of resolved) {
+			for (const rule of relaxed) {
+				assert.equal(severity(inTest[rule]), 'off', `${rule} in a test file`);
+				assert.equal(severity(inSource[rule]), 'error', `${rule} in a source file`);
+			}
+		}
+	});
 });
 
 describe('strict', () => {

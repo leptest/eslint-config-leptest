@@ -4070,12 +4070,6 @@
 		"@typescript-eslint/no-duplicate-enum-values": "error",
 		"@typescript-eslint/no-duplicate-type-constituents": "error",
 		"@typescript-eslint/no-dynamic-delete": "error",
-		"@typescript-eslint/no-empty-function": [
-			"error",
-			{
-				"allow": []
-			}
-		],
 		"@typescript-eslint/no-empty-object-type": "error",
 		"@typescript-eslint/no-explicit-any": "error",
 		"@typescript-eslint/no-extra-non-null-assertion": "error",
@@ -4176,7 +4170,6 @@
 		"@typescript-eslint/prefer-return-this-type": "error",
 		"@typescript-eslint/prefer-string-starts-ends-with": "error",
 		"@typescript-eslint/related-getter-setter-pairs": "error",
-		"@typescript-eslint/require-await": "error",
 		"@typescript-eslint/restrict-plus-operands": [
 			"error",
 			{
@@ -4344,7 +4337,6 @@
 		],
 		"no-alert": "error",
 		"no-async-promise-executor": "error",
-		"no-await-in-loop": "error",
 		"no-bitwise": [
 			"error",
 			{
