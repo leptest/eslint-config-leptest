@@ -174,7 +174,8 @@ const tsTwinRules = {
 	'default-param-last': 'off',
 	'@typescript-eslint/default-param-last': 'error',
 	'no-redeclare': 'off',
-	'@typescript-eslint/no-redeclare': 'error',
+	// builtinGlobals off: `import { it } from 'vitest'` is not a redeclaration of the test global.
+	'@typescript-eslint/no-redeclare': ['error', { builtinGlobals: false }],
 	'no-dupe-class-members': 'off',
 	'@typescript-eslint/no-dupe-class-members': 'error',
 	'@typescript-eslint/naming-convention': ['error', ...namingConvention],

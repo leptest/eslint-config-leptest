@@ -8,10 +8,18 @@ import n from 'eslint-plugin-n';
 import security from 'eslint-plugin-security';
 import globals from 'globals';
 
-import { ALL_FILES, TS_FILES, name, scope, asErrors } from './files.js';
+import { ALL_FILES, TS_FILES, name, asErrors } from './files.js';
 
 export const node = name('node', asErrors([
-	...scope([n.configs['flat/recommended']], ALL_FILES),
+	// n's rules and plugin only. Its flat/recommended also sets languageOptions from the
+	// package.json in process.cwd() at import time: `sourceType: commonjs` on every file,
+	// TS included, when that package lacks "type": "module". That turned ESM imports into
+	// redeclarations of the test globals (5,000 false no-redeclare reports in one monorepo).
+	{
+		files: ALL_FILES,
+		plugins: n.configs['flat/recommended'].plugins,
+		rules: n.configs['flat/recommended'].rules,
+	},
 	{
 		files: ALL_FILES,
 		plugins: security.configs.recommended.plugins,

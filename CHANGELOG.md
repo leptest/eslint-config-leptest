@@ -26,6 +26,14 @@ The 9.x line is a flat-config rewrite. 9.0.0 was never published; this is its fi
   FP rules that do not fit removed, size/complexity metrics as warnings, enums banned, required
   disable reasons, and secure-coding / node-security rules. See the README.
 
+### Fixed (beta.1 branch)
+
+- `node` no longer applies eslint-plugin-n's languageOptions. n's flat/recommended derives
+  `sourceType` from the package.json in `process.cwd()` when it is imported, so in a package
+  without `"type": "module"` every file, TS included, was parsed as CommonJS.
+- `@typescript-eslint/no-redeclare` skips built-in globals: `import { it } from 'vitest'` is
+  not a redeclaration of the test global.
+
 ### Restored from 8.4.0 (lost in the unpublished 9.0.0 port)
 
 - 19 rules: dot-notation, no-await-in-loop, no-inner-declarations, no-promise-executor-return,

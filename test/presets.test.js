@@ -188,6 +188,17 @@ describe('no deprecated rules', () => {
 	}
 });
 
+describe('test globals', () => {
+	it('the node preset never sets sourceType (eslint-plugin-n derives it from process.cwd())', () => {
+		assert.deepEqual(leptest.node.filter((config) => config.languageOptions?.sourceType), []);
+	});
+
+	it('a CommonJS test file may import vitest\'s own `it`: no-redeclare skips built-in globals', async() => {
+		const rules = await resolvedRules(COMBOS.test, 'file.test.ts');
+		assert.deepEqual(rules['@typescript-eslint/no-redeclare'], ['error', { builtinGlobals: false }]);
+	});
+});
+
 describe('strict', () => {
 	const STRICT = COMBOS['node-strict-prettier'];
 	const METRICS = ['complexity', 'max-depth', 'max-lines', 'max-statements', 'sonarjs/cognitive-complexity'];
