@@ -28,6 +28,9 @@ The 9.x line is a flat-config rewrite. 9.0.0 was never published; this is its fi
 
 ### Fixed (beta.1 branch)
 
+- `test` allows `expect(value, message)` (`vitest/valid-expect` maxArgs 2) and titles taken from
+  a table case (`vitest/valid-title` allowArguments). Both are supported vitest usage; on
+  universe's packages they were 30 test-file errors fixed by restructuring working tests.
 - `node` turns off `security/detect-unsafe-regex`. Its star-height heuristic flags linear
   patterns (`(?:AI\s+)?` between fixed words); `regexp/no-super-linear-backtracking` in `base`
   and `regexp/no-super-linear-move` in `strict` analyse the regex and stay on.

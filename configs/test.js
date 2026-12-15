@@ -20,7 +20,10 @@ export const test = name('test', asErrors([
 			'vitest/no-focused-tests': 'error',
 			'vitest/no-identical-title': 'error',
 			'vitest/prefer-to-be': 'error',
-			'vitest/valid-expect': 'error',
+			// expect(value, message) is a documented vitest API, and it(case.name, ...) in a
+			// table-driven loop is a normal title.
+			'vitest/valid-expect': ['error', { maxArgs: 2 }],
+			'vitest/valid-title': ['error', { allowArguments: true }],
 			// Tests assert on known fixtures; these rules only add noise there.
 			'@typescript-eslint/no-non-null-assertion': 'off',
 			// Async mocks that satisfy a promise-returning interface without awaiting,

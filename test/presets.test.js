@@ -214,6 +214,12 @@ describe('test globals', () => {
 		assert.deepEqual(rules['@typescript-eslint/no-redeclare'], ['error', { builtinGlobals: false }]);
 	});
 
+	it('test files may label expectations and take titles from table cases', async() => {
+		const rules = await resolvedRules(COMBOS.test, 'file.test.ts');
+		assert.equal(rules['vitest/valid-expect'][1].maxArgs, 2);
+		assert.equal(rules['vitest/valid-title'][1].allowArguments, true);
+	});
+
 	it('test files may use async mocks, no-op stubs and sequential awaits; source files may not', async() => {
 		const relaxed = ['@typescript-eslint/require-await', '@typescript-eslint/no-empty-function', 'no-await-in-loop'];
 		const severity = (entry) => [entry ?? 'off'].flat()[0];

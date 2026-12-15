@@ -4847,7 +4847,7 @@
 					"toResolve"
 				],
 				"minArgs": 1,
-				"maxArgs": 1
+				"maxArgs": 2
 			}
 		],
 		"vitest/valid-expect-in-promise": "error",
@@ -4855,7 +4855,7 @@
 			"error",
 			{
 				"ignoreTypeOfDescribeName": false,
-				"allowArguments": false,
+				"allowArguments": true,
 				"disallowedWords": []
 			}
 		],
