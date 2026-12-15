@@ -113,6 +113,12 @@ describe('restored from 8.4.0', () => {
 		assert.ok(rules['@eslint-react/no-class-component']);
 	});
 
+	it('node leaves ReDoS to the regexp analysers, not safe-regex', async() => {
+		const rules = await resolvedRules(COMBOS.node, 'file.ts');
+		assert.equal([rules['security/detect-unsafe-regex'] ?? 'off'].flat()[0], 'off');
+		assert.equal([rules['regexp/no-super-linear-backtracking']].flat()[0], 'error');
+	});
+
 	it('node restores global-require through n', async() => {
 		const rules = await resolvedRules(COMBOS.node, 'file.js');
 		assert.ok(rules['n/global-require']);

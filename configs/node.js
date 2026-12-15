@@ -54,6 +54,10 @@ export const node = name('node', asErrors([
 			// and path validation at the boundary do that job better.
 			'security/detect-object-injection': 'off',
 			'security/detect-non-literal-fs-filename': 'off',
+			// safe-regex's star-height heuristic flags linear patterns such as `(?:AI\s+)?`.
+			// base's regexp/no-super-linear-backtracking (and strict's no-super-linear-move)
+			// analyse the regex itself and catch the real ReDoS cases.
+			'security/detect-unsafe-regex': 'off',
 		},
 	},
 	{

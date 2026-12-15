@@ -28,6 +28,9 @@ The 9.x line is a flat-config rewrite. 9.0.0 was never published; this is its fi
 
 ### Fixed (beta.1 branch)
 
+- `node` turns off `security/detect-unsafe-regex`. Its star-height heuristic flags linear
+  patterns (`(?:AI\s+)?` between fixed words); `regexp/no-super-linear-backtracking` in `base`
+  and `regexp/no-super-linear-move` in `strict` analyse the regex and stay on.
 - `base` allows numbers in template literals (`restrict-template-expressions` with
   `allowNumber: true`). strictTypeChecked bans them; on universe's packages 333 of 403 hits
   were `${count}`-style numbers. Nullish, boolean, object and any values stay banned.
