@@ -187,6 +187,10 @@ const tsTypedRules = {
 	'@typescript-eslint/dot-notation': ['error', { allowKeywords: true }],
 	// Successor of the deprecated core no-return-await that 8.4.0 had.
 	'@typescript-eslint/return-await': ['error', 'in-try-catch'],
+	// strictTypeChecked bans numbers in templates; `${count} rows` is safe and idiomatic
+	// (typescript-eslint's own recommended set allows it). Nullish, boolean, object and
+	// any values stay banned.
+	'@typescript-eslint/restrict-template-expressions': ['error', { allowNumber: true }],
 	'consistent-return': 'off',
 	'@typescript-eslint/consistent-return': 'error',
 	'prefer-destructuring': 'off',

@@ -82,6 +82,16 @@ describe('restored from 8.4.0', () => {
 		assert.equal(rules['dot-notation'], undefined);
 	});
 
+	it('base allows numbers in template literals, and nothing else strict bans', async() => {
+		const rules = await resolvedRules(COMBOS.base, 'file.ts');
+		const [severity, options] = rules['@typescript-eslint/restrict-template-expressions'];
+		assert.equal(severity, 'error');
+		assert.equal(options.allowNumber, true);
+		for (const kind of ['allowAny', 'allowBoolean', 'allowNullish', 'allowRegExp', 'allowNever']) {
+			assert.notEqual(options[kind], true, kind);
+		}
+	});
+
 	it('base restores the stronger 8.4.0 options', async() => {
 		const rules = await resolvedRules(COMBOS.base, 'file.js');
 		assert.deepEqual(rules['array-callback-return'], ['error', { allowImplicit: false, checkForEach: false, allowVoid: false }]);

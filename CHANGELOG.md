@@ -28,6 +28,9 @@ The 9.x line is a flat-config rewrite. 9.0.0 was never published; this is its fi
 
 ### Fixed (beta.1 branch)
 
+- `base` allows numbers in template literals (`restrict-template-expressions` with
+  `allowNumber: true`). strictTypeChecked bans them; on universe's packages 333 of 403 hits
+  were `${count}`-style numbers. Nullish, boolean, object and any values stay banned.
 - `node` no longer applies eslint-plugin-n's languageOptions. n's flat/recommended derives
   `sourceType` from the package.json in `process.cwd()` when it is imported, so in a package
   without `"type": "module"` every file, TS included, was parsed as CommonJS.

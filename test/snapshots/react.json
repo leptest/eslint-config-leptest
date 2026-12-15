@@ -2904,12 +2904,7 @@
 		"@typescript-eslint/restrict-template-expressions": [
 			"error",
 			{
-				"allowAny": false,
-				"allowBoolean": false,
-				"allowNever": false,
-				"allowNullish": false,
-				"allowNumber": false,
-				"allowRegExp": false
+				"allowNumber": true
 			}
 		],
 		"@typescript-eslint/return-await": [
@@ -3828,12 +3823,7 @@
 		"@typescript-eslint/restrict-template-expressions": [
 			"error",
 			{
-				"allowAny": false,
-				"allowBoolean": false,
-				"allowNever": false,
-				"allowNullish": false,
-				"allowNumber": false,
-				"allowRegExp": false
+				"allowNumber": true
 			}
 		],
 		"@typescript-eslint/return-await": [
@@ -4939,12 +4929,7 @@
 		"@typescript-eslint/restrict-template-expressions": [
 			"error",
 			{
-				"allowAny": false,
-				"allowBoolean": false,
-				"allowNever": false,
-				"allowNullish": false,
-				"allowNumber": false,
-				"allowRegExp": false
+				"allowNumber": true
 			}
 		],
 		"@typescript-eslint/return-await": [
