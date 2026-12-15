@@ -3,7 +3,9 @@
  *
  * The rule set is eslint-config-hardcore 49 as site-scraper ran it (its effective rules,
  * read with --print-config), generated into ./strict-rules.js minus:
- * - rules base/node already set identically, and rules where base/node's tuned options win;
+ * - rules base/node already set identically, and rules where base/node's tuned options win
+ *   (including rules they switch off for a replacement: the core regex rules regexp/recommended
+ *   supersedes, and the n/ import rules import-x covers);
  * - plugins dropped as dead or replaced (total-functions, etc-misc, no-explicit-type-exports,
  *   @shopify) and deprecated rules;
  * - the decisions recorded in universe research/2026-12-eslint-config-alignment, applied below.
@@ -128,6 +130,9 @@ export const strict = name('strict', [
 	{
 		files: TEST_FILES,
 		rules: {
+			// The test preset declares the vitest globals, so with builtinGlobals on, the usual
+			// `import { describe, expect, it } from 'vitest'` reads as shadowing them.
+			'@typescript-eslint/no-shadow': ['error', { ...hardcoreRules['@typescript-eslint/no-shadow'][1], builtinGlobals: false }],
 			'promise/avoid-new': 'off',
 			'@microsoft/sdl/no-insecure-url': 'off',
 			'sonarjs/no-clear-text-protocols': 'off',

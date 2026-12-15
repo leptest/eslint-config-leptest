@@ -3,7 +3,6 @@ export const hardcoreRules = {
 	// ESLint core
 	'no-continue': 'error',
 	'no-eq-null': 'error',
-	'no-invalid-regexp': 'error',
 	'no-warning-comments': 'error',
 	'consistent-this': 'error',
 	'max-nested-callbacks': 'error',
@@ -11,7 +10,6 @@ export const hardcoreRules = {
 	strict: 'error',
 	'require-atomic-updates': 'error',
 	'prefer-named-capture-group': 'error',
-	'no-useless-backreference': 'error',
 	'func-names': [
 		'error',
 		'as-needed'
@@ -793,9 +791,5 @@ export const hardcoreNodeRules = {
 	'n/no-mixed-requires': 'error',
 	'n/no-process-env': 'error',
 	'n/no-sync': 'error',
-	'n/no-extraneous-import': 'error',
-	'n/no-extraneous-require': 'error',
 	'n/no-unpublished-bin': 'error',
-	'n/no-unpublished-import': 'error',
-	'n/no-unpublished-require': 'error',
 };

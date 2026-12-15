@@ -502,8 +502,6 @@
 		"n/no-callback-literal": "error",
 		"n/no-deprecated-api": "error",
 		"n/no-exports-assign": "error",
-		"n/no-extraneous-import": "error",
-		"n/no-extraneous-require": "error",
 		"n/no-missing-import": "error",
 		"n/no-missing-require": "error",
 		"n/no-mixed-requires": "error",
@@ -513,8 +511,6 @@
 		"n/no-process-exit": "error",
 		"n/no-sync": "error",
 		"n/no-unpublished-bin": "error",
-		"n/no-unpublished-import": "error",
-		"n/no-unpublished-require": "error",
 		"n/no-unsupported-features/es-builtins": "error",
 		"n/no-unsupported-features/es-syntax": [
 			"error",
@@ -682,10 +678,6 @@
 			{
 				"blockScopedFunctions": "allow"
 			}
-		],
-		"no-invalid-regexp": [
-			"error",
-			{}
 		],
 		"no-irregular-whitespace": [
 			"error",
@@ -939,7 +931,6 @@
 		"no-unused-labels": "error",
 		"no-unused-private-class-members": "error",
 		"no-use-extend-native/no-use-extend-native": "error",
-		"no-useless-backreference": "error",
 		"no-useless-call": "error",
 		"no-useless-catch": "error",
 		"no-useless-computed-key": [
@@ -2251,8 +2242,6 @@
 		"n/no-callback-literal": "error",
 		"n/no-deprecated-api": "error",
 		"n/no-exports-assign": "error",
-		"n/no-extraneous-import": "error",
-		"n/no-extraneous-require": "error",
 		"n/no-missing-import": "error",
 		"n/no-missing-require": "error",
 		"n/no-mixed-requires": "error",
@@ -2262,8 +2251,6 @@
 		"n/no-process-exit": "error",
 		"n/no-sync": "error",
 		"n/no-unpublished-bin": "error",
-		"n/no-unpublished-import": "error",
-		"n/no-unpublished-require": "error",
 		"n/no-unsupported-features/es-builtins": "error",
 		"n/no-unsupported-features/es-syntax": [
 			"error",
@@ -2431,10 +2418,6 @@
 			{
 				"blockScopedFunctions": "allow"
 			}
-		],
-		"no-invalid-regexp": [
-			"error",
-			{}
 		],
 		"no-irregular-whitespace": [
 			"error",
@@ -2688,7 +2671,6 @@
 		"no-unused-labels": "error",
 		"no-unused-private-class-members": "error",
 		"no-use-extend-native/no-use-extend-native": "error",
-		"no-useless-backreference": "error",
 		"no-useless-call": "error",
 		"no-useless-catch": "error",
 		"no-useless-computed-key": [
@@ -4016,8 +3998,6 @@
 		"n/no-callback-literal": "error",
 		"n/no-deprecated-api": "error",
 		"n/no-exports-assign": "error",
-		"n/no-extraneous-import": "error",
-		"n/no-extraneous-require": "error",
 		"n/no-missing-import": "error",
 		"n/no-missing-require": "error",
 		"n/no-mixed-requires": "error",
@@ -4027,8 +4007,6 @@
 		"n/no-process-exit": "error",
 		"n/no-sync": "error",
 		"n/no-unpublished-bin": "error",
-		"n/no-unpublished-import": "error",
-		"n/no-unpublished-require": "error",
 		"n/no-unsupported-features/es-builtins": "error",
 		"n/no-unsupported-features/es-syntax": [
 			"error",
@@ -4196,10 +4174,6 @@
 			{
 				"blockScopedFunctions": "allow"
 			}
-		],
-		"no-invalid-regexp": [
-			"error",
-			{}
 		],
 		"no-irregular-whitespace": [
 			"error",
@@ -4453,7 +4427,6 @@
 		"no-unused-labels": "error",
 		"no-unused-private-class-members": "error",
 		"no-use-extend-native/no-use-extend-native": "error",
-		"no-useless-backreference": "error",
 		"no-useless-call": "error",
 		"no-useless-catch": "error",
 		"no-useless-computed-key": [
@@ -5859,8 +5832,6 @@
 		"n/no-callback-literal": "error",
 		"n/no-deprecated-api": "error",
 		"n/no-exports-assign": "error",
-		"n/no-extraneous-import": "error",
-		"n/no-extraneous-require": "error",
 		"n/no-mixed-requires": "error",
 		"n/no-new-require": "error",
 		"n/no-path-concat": "error",
@@ -5868,8 +5839,6 @@
 		"n/no-process-exit": "error",
 		"n/no-sync": "error",
 		"n/no-unpublished-bin": "error",
-		"n/no-unpublished-import": "error",
-		"n/no-unpublished-require": "error",
 		"n/no-unsupported-features/es-builtins": "error",
 		"n/no-unsupported-features/es-syntax": [
 			"error",
@@ -6031,10 +6000,6 @@
 			{
 				"blockScopedFunctions": "allow"
 			}
-		],
-		"no-invalid-regexp": [
-			"error",
-			{}
 		],
 		"no-irregular-whitespace": [
 			"error",
@@ -6270,7 +6235,6 @@
 		"no-unused-labels": "error",
 		"no-unused-private-class-members": "error",
 		"no-use-extend-native/no-use-extend-native": "error",
-		"no-useless-backreference": "error",
 		"no-useless-call": "error",
 		"no-useless-catch": "error",
 		"no-useless-computed-key": [
@@ -7692,8 +7656,6 @@
 		"n/no-callback-literal": "error",
 		"n/no-deprecated-api": "error",
 		"n/no-exports-assign": "error",
-		"n/no-extraneous-import": "error",
-		"n/no-extraneous-require": "error",
 		"n/no-mixed-requires": "error",
 		"n/no-new-require": "error",
 		"n/no-path-concat": "error",
@@ -7701,8 +7663,6 @@
 		"n/no-process-exit": "error",
 		"n/no-sync": "error",
 		"n/no-unpublished-bin": "error",
-		"n/no-unpublished-import": "error",
-		"n/no-unpublished-require": "error",
 		"n/no-unsupported-features/es-builtins": "error",
 		"n/no-unsupported-features/es-syntax": [
 			"error",
@@ -7864,10 +7824,6 @@
 			{
 				"blockScopedFunctions": "allow"
 			}
-		],
-		"no-invalid-regexp": [
-			"error",
-			{}
 		],
 		"no-irregular-whitespace": [
 			"error",
@@ -8103,7 +8059,6 @@
 		"no-unused-labels": "error",
 		"no-unused-private-class-members": "error",
 		"no-use-extend-native/no-use-extend-native": "error",
-		"no-useless-backreference": "error",
 		"no-useless-call": "error",
 		"no-useless-catch": "error",
 		"no-useless-computed-key": [
@@ -9142,7 +9097,7 @@
 		"@typescript-eslint/no-shadow": [
 			"error",
 			{
-				"builtinGlobals": true,
+				"builtinGlobals": false,
 				"allow": [
 					"defaultStatus",
 					"event",
@@ -9484,8 +9439,6 @@
 		"n/no-callback-literal": "error",
 		"n/no-deprecated-api": "error",
 		"n/no-exports-assign": "error",
-		"n/no-extraneous-import": "error",
-		"n/no-extraneous-require": "error",
 		"n/no-mixed-requires": "error",
 		"n/no-new-require": "error",
 		"n/no-path-concat": "error",
@@ -9493,8 +9446,6 @@
 		"n/no-process-exit": "error",
 		"n/no-sync": "error",
 		"n/no-unpublished-bin": "error",
-		"n/no-unpublished-import": "error",
-		"n/no-unpublished-require": "error",
 		"n/no-unsupported-features/es-builtins": "error",
 		"n/no-unsupported-features/es-syntax": [
 			"error",
@@ -9651,10 +9602,6 @@
 			{
 				"blockScopedFunctions": "allow"
 			}
-		],
-		"no-invalid-regexp": [
-			"error",
-			{}
 		],
 		"no-irregular-whitespace": [
 			"error",
@@ -9890,7 +9837,6 @@
 		"no-unused-labels": "error",
 		"no-unused-private-class-members": "error",
 		"no-use-extend-native/no-use-extend-native": "error",
-		"no-useless-backreference": "error",
 		"no-useless-call": "error",
 		"no-useless-catch": "error",
 		"no-useless-computed-key": [

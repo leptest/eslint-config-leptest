@@ -601,10 +601,6 @@
 				"blockScopedFunctions": "allow"
 			}
 		],
-		"no-invalid-regexp": [
-			"error",
-			{}
-		],
 		"no-irregular-whitespace": [
 			"error",
 			{
@@ -858,7 +854,6 @@
 		"no-unused-labels": "error",
 		"no-unused-private-class-members": "error",
 		"no-use-extend-native/no-use-extend-native": "error",
-		"no-useless-backreference": "error",
 		"no-useless-call": "error",
 		"no-useless-catch": "error",
 		"no-useless-computed-key": [
@@ -2245,10 +2240,6 @@
 				"blockScopedFunctions": "allow"
 			}
 		],
-		"no-invalid-regexp": [
-			"error",
-			{}
-		],
 		"no-irregular-whitespace": [
 			"error",
 			{
@@ -2502,7 +2493,6 @@
 		"no-unused-labels": "error",
 		"no-unused-private-class-members": "error",
 		"no-use-extend-native/no-use-extend-native": "error",
-		"no-useless-backreference": "error",
 		"no-useless-call": "error",
 		"no-useless-catch": "error",
 		"no-useless-computed-key": [
@@ -3890,10 +3880,6 @@
 				"blockScopedFunctions": "allow"
 			}
 		],
-		"no-invalid-regexp": [
-			"error",
-			{}
-		],
 		"no-irregular-whitespace": [
 			"error",
 			{
@@ -4147,7 +4133,6 @@
 		"no-unused-labels": "error",
 		"no-unused-private-class-members": "error",
 		"no-use-extend-native/no-use-extend-native": "error",
-		"no-useless-backreference": "error",
 		"no-useless-call": "error",
 		"no-useless-catch": "error",
 		"no-useless-computed-key": [
@@ -5622,10 +5607,6 @@
 				"blockScopedFunctions": "allow"
 			}
 		],
-		"no-invalid-regexp": [
-			"error",
-			{}
-		],
 		"no-irregular-whitespace": [
 			"error",
 			{
@@ -5861,7 +5842,6 @@
 		"no-unused-labels": "error",
 		"no-unused-private-class-members": "error",
 		"no-use-extend-native/no-use-extend-native": "error",
-		"no-useless-backreference": "error",
 		"no-useless-call": "error",
 		"no-useless-catch": "error",
 		"no-useless-computed-key": [
@@ -7337,10 +7317,6 @@
 				"blockScopedFunctions": "allow"
 			}
 		],
-		"no-invalid-regexp": [
-			"error",
-			{}
-		],
 		"no-irregular-whitespace": [
 			"error",
 			{
@@ -7576,7 +7552,6 @@
 		"no-unused-labels": "error",
 		"no-unused-private-class-members": "error",
 		"no-use-extend-native/no-use-extend-native": "error",
-		"no-useless-backreference": "error",
 		"no-useless-call": "error",
 		"no-useless-catch": "error",
 		"no-useless-computed-key": [
@@ -8560,7 +8535,7 @@
 		"@typescript-eslint/no-shadow": [
 			"error",
 			{
-				"builtinGlobals": true,
+				"builtinGlobals": false,
 				"allow": [
 					"defaultStatus",
 					"event",
@@ -9039,10 +9014,6 @@
 				"blockScopedFunctions": "allow"
 			}
 		],
-		"no-invalid-regexp": [
-			"error",
-			{}
-		],
 		"no-irregular-whitespace": [
 			"error",
 			{
@@ -9278,7 +9249,6 @@
 		"no-unused-labels": "error",
 		"no-unused-private-class-members": "error",
 		"no-use-extend-native/no-use-extend-native": "error",
-		"no-useless-backreference": "error",
 		"no-useless-call": "error",
 		"no-useless-catch": "error",
 		"no-useless-computed-key": [
