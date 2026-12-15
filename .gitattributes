@@ -1,0 +1,3 @@
+# Git owns line endings: LF in the repository and in every checkout, whatever the OS.
+# This is the setup leptest's `style` preset expects (it does not check line endings itself).
+* text=auto eol=lf

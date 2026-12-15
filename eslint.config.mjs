@@ -1,40 +1,23 @@
-import globals from 'globals';
-import config from './index.js';
+import leptest from './index.js';
 
 export default [
 	{
-		files: ['**/*.{js,jsx,ts,tsx,mjs}'],
+		ignores: ['node_modules/**', 'examples/**', 'test/fixtures/**', 'test/snapshots/**'],
 	},
-	...config,
+	...leptest.base,
+	...leptest.node,
+	...leptest.style,
 	{
-		ignores: [
-			'**/*.min.js',
-			'public/**',
-			'node_modules/**',
-			'dist/**',
-			'artifacts/**',
-			'examples/test.js',
-			'examples/test.ts',
-		],
-	},
-	{
-		files: ['index.js', 'show-config.js', 'examples/test-rules.js'],
 		languageOptions: {
-			globals: {
-				...globals.node,
+			parserOptions: {
+				tsconfigRootDir: import.meta.dirname,
 			},
 		},
-		rules: {
-			'@typescript-eslint/no-require-imports': 'off',
-			'no-console': 'off',
-			'import/no-unresolved': 'off',
-			'compat/compat': 'off',
-		},
 	},
 	{
-		files: ['eslint.config.mjs'],
+		files: ['show-config.js', 'test/**'],
 		rules: {
-			'import/extensions': 'off',
+			'no-console': 'off',
 		},
 	},
 ];

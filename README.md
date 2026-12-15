@@ -1,4 +1,77 @@
-# eslint-config-leptest
-Shareable eslint config
+# @leptest/eslint-config-leptest
 
-Maybe use https://www.npmjs.com/package/export-eslint-config to flatten?
+A strict, layered ESLint flat config. ESLint 9, flat config only, ESM.
+
+## Install
+
+```sh
+npm install --save-dev @leptest/eslint-config-leptest@next eslint@^9.39 typescript
+```
+
+The 9.x line is published under the `next` tag until 9.0.0 is promoted to `latest`.
+
+## Use
+
+```js
+// eslint.config.js
+import leptest from '@leptest/eslint-config-leptest';
+
+export default [
+	...leptest.base,
+	...leptest.node,
+	...leptest.test,
+	...leptest.prettier, // or ...leptest.style; always last
+	{
+		languageOptions: {
+			parserOptions: { tsconfigRootDir: import.meta.dirname },
+		},
+	},
+];
+```
+
+`export default leptest` on its own still works: the default export is the `recommended`
+array (base + react + style), with every preset attached as a property.
+
+## Presets
+
+Each preset is an array of flat-config objects, and every object carries a `files` glob, so
+a preset only reaches the files it was written for. Narrow one further with
+`leptest.scope(preset, globs)`, for example `leptest.scope(leptest.node, ['server/**'])`.
+
+| Preset | What | Files |
+|---|---|---|
+| `base` | @eslint/js recommended, typescript-eslint strictTypeChecked + stylisticTypeChecked (type-aware on TS via projectService), import-x, promise, regexp, eslint-comments, and the airbnb/standard rules leptest has always had | all JS/TS |
+| `react` | @eslint-react strict (strict-type-checked on .tsx), react-hooks 7 (React Compiler rules), jsx-a11y, compat, browser globals | .jsx/.tsx |
+| `next` | @next/eslint-plugin-next core-web-vitals | all JS/TS |
+| `node` | eslint-plugin-n, eslint-plugin-security, Node globals. Opt-in only | all JS/TS |
+| `test` | @vitest/eslint-plugin and test relaxations | test files |
+| `strict` | the maximum tier, ported from eslint-config-hardcore. Opt-in | all JS/TS |
+| `style` | the leptest house style through @stylistic: tabs, stroustrup, single quotes, max-len 120 | all JS/TS |
+| `prettier` | eslint-config-prettier, then the checks Prettier does not make (curly all, comment spacing, JSX self-closing) | all JS/TS |
+
+Order: `base`, then `react`/`next`/`node`, then `test`, `strict`, then `style` **or**
+`prettier` last. Every rule is an error; leptest does not use warnings (the strict tier's
+size and complexity limits are the one exception).
+
+## Type-aware linting
+
+`base` lints .ts/.tsx with type information through typescript-eslint's project service, so
+each file needs a tsconfig that includes it. Set `tsconfigRootDir` as above. JS files get
+the same rules without the ones that need types.
+
+## Line endings
+
+The config does not check line endings. Let git own them:
+
+```
+# .gitattributes
+* text=auto eol=lf
+```
+
+## Development
+
+```sh
+npm test            # fixtures, resolved-config snapshots, 8.4.0 parity, layer isolation
+npm run test:update # regenerate test/snapshots after an intended change; review the diff
+npm run eslint      # the config lints itself
+```
