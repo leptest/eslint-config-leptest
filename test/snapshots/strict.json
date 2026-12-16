@@ -307,7 +307,6 @@
 				"overrides": {}
 			}
 		],
-		"functional/no-promise-reject": "error",
 		"getter-return": [
 			"error",
 			{
@@ -1946,7 +1945,6 @@
 				"overrides": {}
 			}
 		],
-		"functional/no-promise-reject": "error",
 		"getter-return": [
 			"error",
 			{
@@ -3586,7 +3584,6 @@
 				"overrides": {}
 			}
 		],
-		"functional/no-promise-reject": "error",
 		"getter-return": [
 			"error",
 			{
@@ -5334,7 +5331,6 @@
 			}
 		],
 		"functional/no-mixed-types": "error",
-		"functional/no-promise-reject": "error",
 		"functional/prefer-property-signatures": "error",
 		"functional/readonly-type": "error",
 		"grouped-accessor-pairs": [
@@ -7044,7 +7040,6 @@
 			}
 		],
 		"functional/no-mixed-types": "error",
-		"functional/no-promise-reject": "error",
 		"functional/prefer-property-signatures": "error",
 		"functional/readonly-type": "error",
 		"grouped-accessor-pairs": [
@@ -8753,7 +8748,6 @@
 			}
 		],
 		"functional/no-mixed-types": "error",
-		"functional/no-promise-reject": "error",
 		"functional/prefer-property-signatures": "error",
 		"functional/readonly-type": "error",
 		"grouped-accessor-pairs": [

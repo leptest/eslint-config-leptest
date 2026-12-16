@@ -62,7 +62,11 @@ const decisionRules = {
 	'functional/no-loop-statements': 'off',
 	'functional/functional-parameters': 'off',
 	'functional/prefer-tacit': 'off',
-	'functional/no-promise-reject': 'error',
+	// no-promise-reject belongs to the no-exceptions family: it flags every throw in an async
+	// function and wants an Error resolved as a value. Awaited I/O still rejects, so that only adds
+	// a second error channel. Rejection stays the failure channel; an expected outcome the caller
+	// branches on (a policy refusal, say) is a discriminated value by design, not by this rule.
+	'functional/no-promise-reject': 'off',
 
 	// Size and complexity: between the upstream defaults and the worst offenders, as warnings.
 	complexity: ['warn', 20],
