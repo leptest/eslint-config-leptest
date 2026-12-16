@@ -515,7 +515,13 @@
 		"n/no-path-concat": "error",
 		"n/no-process-env": "error",
 		"n/no-process-exit": "error",
-		"n/no-sync": "error",
+		"n/no-sync": [
+			"error",
+			{
+				"allowAtRootLevel": true,
+				"ignores": []
+			}
+		],
 		"n/no-unpublished-bin": "error",
 		"n/no-unsupported-features/es-builtins": "error",
 		"n/no-unsupported-features/es-syntax": [
@@ -2463,7 +2469,13 @@
 		"n/no-path-concat": "error",
 		"n/no-process-env": "error",
 		"n/no-process-exit": "error",
-		"n/no-sync": "error",
+		"n/no-sync": [
+			"error",
+			{
+				"allowAtRootLevel": true,
+				"ignores": []
+			}
+		],
 		"n/no-unpublished-bin": "error",
 		"n/no-unsupported-features/es-builtins": "error",
 		"n/no-unsupported-features/es-syntax": [
@@ -4427,7 +4439,13 @@
 		"n/no-path-concat": "error",
 		"n/no-process-env": "error",
 		"n/no-process-exit": "error",
-		"n/no-sync": "error",
+		"n/no-sync": [
+			"error",
+			{
+				"allowAtRootLevel": true,
+				"ignores": []
+			}
+		],
 		"n/no-unpublished-bin": "error",
 		"n/no-unsupported-features/es-builtins": "error",
 		"n/no-unsupported-features/es-syntax": [
@@ -6468,7 +6486,13 @@
 		"n/no-path-concat": "error",
 		"n/no-process-env": "error",
 		"n/no-process-exit": "error",
-		"n/no-sync": "error",
+		"n/no-sync": [
+			"error",
+			{
+				"allowAtRootLevel": true,
+				"ignores": []
+			}
+		],
 		"n/no-unpublished-bin": "error",
 		"n/no-unsupported-features/es-builtins": "error",
 		"n/no-unsupported-features/es-syntax": [
@@ -8540,7 +8564,13 @@
 		"n/no-path-concat": "error",
 		"n/no-process-env": "error",
 		"n/no-process-exit": "error",
-		"n/no-sync": "error",
+		"n/no-sync": [
+			"error",
+			{
+				"allowAtRootLevel": true,
+				"ignores": []
+			}
+		],
 		"n/no-unpublished-bin": "error",
 		"n/no-unsupported-features/es-builtins": "error",
 		"n/no-unsupported-features/es-syntax": [
@@ -10562,9 +10592,7 @@
 		"n/no-mixed-requires": "error",
 		"n/no-new-require": "error",
 		"n/no-path-concat": "error",
-		"n/no-process-env": "error",
 		"n/no-process-exit": "error",
-		"n/no-sync": "error",
 		"n/no-unpublished-bin": "error",
 		"n/no-unsupported-features/es-builtins": "error",
 		"n/no-unsupported-features/es-syntax": [

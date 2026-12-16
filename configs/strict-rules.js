@@ -736,7 +736,6 @@ export const hardcoreTypedRules = {
 	'@typescript-eslint/consistent-type-exports': 'error',
 	'@typescript-eslint/no-unnecessary-qualifier': 'error',
 	'@typescript-eslint/prefer-readonly': 'error',
-	'@typescript-eslint/strict-boolean-expressions': 'error',
 
 	// functional
 	'functional/prefer-property-signatures': 'error',
@@ -789,7 +788,5 @@ export const hardcoreNodeRules = {
 	'n/prefer-promises/fs': 'error',
 	'n/callback-return': 'error',
 	'n/no-mixed-requires': 'error',
-	'n/no-process-env': 'error',
-	'n/no-sync': 'error',
 	'n/no-unpublished-bin': 'error',
 };
