@@ -180,3 +180,36 @@ export const headroomTestRules = on([
 	'vitest/require-awaited-expect-poll',
 	'vitest/warn-todo',
 ]);
+
+// Triaged headroom with hits (operator, 2026-12-16): the correctness bundle, which flags real bug
+// classes, and the small autofix bundle. prefer-called-once is chosen over its opposite,
+// prefer-called-times.
+
+/** Any JS/TS file. */
+export const triagedRules = on([
+	'sonarjs/code-eval',
+	'sonarjs/no-floating-point-equality',
+	'sonarjs/super-linear-regex',
+	'unicorn/no-array-callback-reference',
+	'unicorn/no-immediate-mutation',
+	'unicorn/no-useless-error-capture-stack-trace',
+	'unicorn/prefer-import-meta-properties',
+	'unicorn/prefer-set-has',
+	'unicorn/prefer-split-limit',
+	'unicorn/prefer-string-repeat',
+]);
+
+/** Need type information: TS files only. */
+export const triagedTypedRules = on([
+	'@typescript-eslint/strict-void-return',
+	'sonarjs/different-types-comparison',
+	'sonarjs/no-redundant-optional',
+]);
+
+/** Test files only. */
+export const triagedTestRules = on([
+	'sonarjs/no-trivial-assertions',
+	'vitest/prefer-called-once',
+	'vitest/prefer-expect-resolves',
+	'vitest/require-to-throw-message',
+]);

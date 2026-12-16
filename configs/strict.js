@@ -37,7 +37,14 @@ import {
 	TS_FILES,
 	name,
 } from './files.js';
-import { headroomRules, headroomTestRules, headroomTypedRules } from './strict-headroom.js';
+import {
+	headroomRules,
+	headroomTestRules,
+	headroomTypedRules,
+	triagedRules,
+	triagedTestRules,
+	triagedTypedRules,
+} from './strict-headroom.js';
 import { hardcoreNodeRules, hardcoreRules, hardcoreTypedRules } from './strict-rules.js';
 
 const plugins = {
@@ -126,12 +133,13 @@ export const strict = name('strict', [
 	{
 		files: ALL_FILES,
 		plugins,
-		rules: { ...headroomRules, ...hardcoreRules, ...decisionRules },
+		rules: { ...headroomRules, ...triagedRules, ...hardcoreRules, ...decisionRules },
 	},
 	{
 		files: TS_FILES,
 		rules: {
 			...headroomTypedRules,
+			...triagedTypedRules,
 			...hardcoreTypedRules,
 			// The decisions win over the typed hardcore rules too.
 			...Object.fromEntries(Object.entries(decisionRules).filter(([rule]) => rule in hardcoreTypedRules)),
@@ -149,6 +157,7 @@ export const strict = name('strict', [
 			// `import { describe, expect, it } from 'vitest'` reads as shadowing them.
 			'@typescript-eslint/no-shadow': ['error', { ...hardcoreRules['@typescript-eslint/no-shadow'][1], builtinGlobals: false }],
 			...headroomTestRules,
+			...triagedTestRules,
 			'@typescript-eslint/class-methods-use-this': 'off',
 			'promise/avoid-new': 'off',
 			'@microsoft/sdl/no-insecure-url': 'off',
