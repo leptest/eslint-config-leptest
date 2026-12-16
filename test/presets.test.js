@@ -124,14 +124,15 @@ describe('restored from 8.4.0', () => {
 		assert.ok(rules['n/global-require']);
 	});
 
-	it('the rules held for review stay off', async() => {
+	// Reviewed in phase 5: strict came back (base), class-methods-use-this went to the strict
+	// tier as its typescript-eslint twin; these stay off.
+	it('the rules kept off after review stay off', async() => {
 		const rules = await resolvedRules([...COMBOS.style], 'file.jsx');
 		const held = [
 			'class-methods-use-this',
 			'func-names',
 			'no-continue',
 			'no-underscore-dangle',
-			'strict',
 			'vars-on-top',
 			'import-x/prefer-default-export',
 		];

@@ -752,6 +752,10 @@
 		"regexp/strict": "error",
 		"regexp/use-ignore-case": "error",
 		"require-yield": "error",
+		"strict": [
+			"error",
+			"safe"
+		],
 		"symbol-description": "error",
 		"unicode-bom": [
 			"error",
@@ -1531,6 +1535,10 @@
 		"regexp/strict": "error",
 		"regexp/use-ignore-case": "error",
 		"require-yield": "error",
+		"strict": [
+			"error",
+			"safe"
+		],
 		"symbol-description": "error",
 		"unicode-bom": [
 			"error",
@@ -2684,6 +2692,10 @@
 		"regexp/strict": "error",
 		"regexp/use-ignore-case": "error",
 		"require-yield": "error",
+		"strict": [
+			"error",
+			"safe"
+		],
 		"symbol-description": "error",
 		"unicode-bom": [
 			"error",
@@ -3509,6 +3521,10 @@
 		"regexp/strict": "error",
 		"regexp/use-ignore-case": "error",
 		"require-yield": "error",
+		"strict": [
+			"error",
+			"safe"
+		],
 		"symbol-description": "error",
 		"unicode-bom": [
 			"error",
@@ -4709,6 +4725,10 @@
 		"regexp/strict": "error",
 		"regexp/use-ignore-case": "error",
 		"require-yield": "error",
+		"strict": [
+			"error",
+			"safe"
+		],
 		"symbol-description": "error",
 		"unicode-bom": [
 			"error",
@@ -5534,6 +5554,10 @@
 		"regexp/strict": "error",
 		"regexp/use-ignore-case": "error",
 		"require-yield": "error",
+		"strict": [
+			"error",
+			"safe"
+		],
 		"symbol-description": "error",
 		"unicode-bom": [
 			"error",

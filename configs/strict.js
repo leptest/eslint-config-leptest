@@ -15,6 +15,7 @@
  */
 import htmlEslint from '@html-eslint/eslint-plugin';
 import sdl from '@microsoft/eslint-plugin-sdl';
+import vitest from '@vitest/eslint-plugin';
 import arrayFunc from 'eslint-plugin-array-func';
 import decoratorPosition from 'eslint-plugin-decorator-position';
 import functional from 'eslint-plugin-functional';
@@ -36,6 +37,7 @@ import {
 	TS_FILES,
 	name,
 } from './files.js';
+import { headroomRules, headroomTestRules, headroomTypedRules } from './strict-headroom.js';
 import { hardcoreNodeRules, hardcoreRules, hardcoreTypedRules } from './strict-rules.js';
 
 const plugins = {
@@ -106,6 +108,11 @@ const decisionRules = {
 	'secure-coding/no-template-injection': 'error',
 	'secure-coding/require-secure-defaults': 'error',
 
+	// A method that never reads `this` belongs outside the class (phase 5). Methods that fill an
+	// interface or override a parent are exempt; off in tests, where stub classes are the point.
+	'class-methods-use-this': 'off',
+	'@typescript-eslint/class-methods-use-this': ['error', { ignoreClassesThatImplementAnInterface: true, ignoreOverrideMethods: true }],
+
 	// Every disable comment says why.
 	'@eslint-community/eslint-comments/require-description': 'error',
 
@@ -119,11 +126,12 @@ export const strict = name('strict', [
 	{
 		files: ALL_FILES,
 		plugins,
-		rules: { ...hardcoreRules, ...decisionRules },
+		rules: { ...headroomRules, ...hardcoreRules, ...decisionRules },
 	},
 	{
 		files: TS_FILES,
 		rules: {
+			...headroomTypedRules,
 			...hardcoreTypedRules,
 			// The decisions win over the typed hardcore rules too.
 			...Object.fromEntries(Object.entries(decisionRules).filter(([rule]) => rule in hardcoreTypedRules)),
@@ -134,10 +142,14 @@ export const strict = name('strict', [
 	},
 	{
 		files: TEST_FILES,
+		// The same plugin object the test preset registers, so strict also works on its own.
+		plugins: { vitest },
 		rules: {
 			// The test preset declares the vitest globals, so with builtinGlobals on, the usual
 			// `import { describe, expect, it } from 'vitest'` reads as shadowing them.
 			'@typescript-eslint/no-shadow': ['error', { ...hardcoreRules['@typescript-eslint/no-shadow'][1], builtinGlobals: false }],
+			...headroomTestRules,
+			'@typescript-eslint/class-methods-use-this': 'off',
 			'promise/avoid-new': 'off',
 			'@microsoft/sdl/no-insecure-url': 'off',
 			'sonarjs/no-clear-text-protocols': 'off',

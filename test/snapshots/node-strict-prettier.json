@@ -116,6 +116,13 @@
 		],
 		"@typescript-eslint/ban-tslint-comment": "error",
 		"@typescript-eslint/class-literal-property-style": "error",
+		"@typescript-eslint/class-methods-use-this": [
+			"error",
+			{
+				"ignoreClassesThatImplementAnInterface": true,
+				"ignoreOverrideMethods": true
+			}
+		],
 		"@typescript-eslint/consistent-generic-constructors": "error",
 		"@typescript-eslint/consistent-indexed-object-style": "error",
 		"@typescript-eslint/consistent-type-assertions": "error",
@@ -1218,6 +1225,10 @@
 		"security/detect-pseudoRandomBytes": "error",
 		"simple-import-sort/exports": "error",
 		"simple-import-sort/imports": "error",
+		"sonarjs/arguments-usage": "error",
+		"sonarjs/assertions-in-test-cases": "error",
+		"sonarjs/async-test-assertions": "error",
+		"sonarjs/avoid-mutating-nested-properties-of-shallow-clones": "error",
 		"sonarjs/aws-apigateway-public-api": "error",
 		"sonarjs/aws-ec2-rds-dms-public": "error",
 		"sonarjs/aws-ec2-unencrypted-ebs-volume": "error",
@@ -1236,39 +1247,94 @@
 		"sonarjs/aws-sagemaker-unencrypted-notebook": "error",
 		"sonarjs/aws-sns-unencrypted-topics": "error",
 		"sonarjs/aws-sqs-unencrypted-queue": "error",
+		"sonarjs/block-scoped-var": "error",
 		"sonarjs/bool-param-default": "error",
+		"sonarjs/call-argument-line": "error",
+		"sonarjs/chai-determinate-assertion": "error",
+		"sonarjs/class-name": [
+			"error",
+			{
+				"format": "^\\$?[A-Z][a-zA-Z0-9]*$"
+			}
+		],
 		"sonarjs/cognitive-complexity": [
 			"warn",
 			25
 		],
 		"sonarjs/comma-or-logical-or-case": "error",
+		"sonarjs/comment-regex": [
+			"error",
+			{
+				"regularExpression": "",
+				"message": "The regular expression matches this comment.",
+				"flags": ""
+			}
+		],
+		"sonarjs/constructor-for-side-effects": "error",
+		"sonarjs/content-length": [
+			"error",
+			{
+				"fileUploadSizeLimit": 8000000,
+				"standardSizeLimit": 2000000
+			}
+		],
 		"sonarjs/content-security-policy": "error",
 		"sonarjs/cookie-no-httponly": "error",
 		"sonarjs/cors": "error",
 		"sonarjs/csrf": "error",
+		"sonarjs/disabled-timeout": "error",
+		"sonarjs/dynamically-constructed-templates": "error",
 		"sonarjs/elseif-without-else": "error",
 		"sonarjs/encryption-secure-mode": "error",
 		"sonarjs/file-permissions": "error",
 		"sonarjs/file-uploads": "error",
+		"sonarjs/for-in": "error",
+		"sonarjs/for-loop-increment-sign": "error",
+		"sonarjs/function-inside-loop": "error",
+		"sonarjs/future-reserved-words": "error",
+		"sonarjs/generator-without-yield": "error",
 		"sonarjs/hashing": "error",
+		"sonarjs/hooks-before-test-cases": "error",
+		"sonarjs/inconsistent-function-call": "error",
 		"sonarjs/insecure-cookie": "error",
 		"sonarjs/insecure-jwt-token": "error",
+		"sonarjs/inverted-assertion-arguments": "error",
+		"sonarjs/label-position": "error",
 		"sonarjs/link-with-target-blank": "error",
+		"sonarjs/links-identical-texts-different-targets": "error",
 		"sonarjs/max-switch-cases": [
 			"error",
 			30
 		],
+		"sonarjs/memoize-cache-key": "error",
 		"sonarjs/misplaced-loop-counter": "error",
 		"sonarjs/no-all-duplicated-branches": "error",
 		"sonarjs/no-angular-bypass-sanitization": "error",
+		"sonarjs/no-case-label-in-switch": "error",
 		"sonarjs/no-clear-text-protocols": "error",
+		"sonarjs/no-code-after-done": "error",
 		"sonarjs/no-collapsible-if": "error",
 		"sonarjs/no-dead-store": "error",
+		"sonarjs/no-debounce-throttle-in-render": "error",
+		"sonarjs/no-debug-commands-in-ui-tests": "error",
+		"sonarjs/no-default-utility-imports": "error",
+		"sonarjs/no-delete-var": "error",
+		"sonarjs/no-duplicate-in-composite": "error",
+		"sonarjs/no-duplicate-parameterized-test-case": "error",
+		"sonarjs/no-duplicate-test-title": "error",
 		"sonarjs/no-duplicated-branches": "error",
 		"sonarjs/no-element-overwrite": "error",
 		"sonarjs/no-empty-collection": "error",
+		"sonarjs/no-empty-parameterized-test-dataset": "error",
+		"sonarjs/no-empty-test-title": "error",
 		"sonarjs/no-equals-in-for-termination": "error",
+		"sonarjs/no-exclusive-tests": "error",
 		"sonarjs/no-extra-arguments": "error",
+		"sonarjs/no-fallthrough": "error",
+		"sonarjs/no-forced-browser-interaction": "error",
+		"sonarjs/no-function-declaration-in-block": "error",
+		"sonarjs/no-global-this": "error",
+		"sonarjs/no-globals-shadowing": "error",
 		"sonarjs/no-gratuitous-expressions": "error",
 		"sonarjs/no-hardcoded-ip": "error",
 		"sonarjs/no-hardcoded-passwords": [
@@ -1289,34 +1355,61 @@
 				"randomnessSensibility": 5
 			}
 		],
+		"sonarjs/no-hook-setter-in-body": "error",
 		"sonarjs/no-identical-conditions": "error",
 		"sonarjs/no-identical-expressions": "error",
 		"sonarjs/no-identical-functions": [
 			"error",
 			3
 		],
+		"sonarjs/no-ignored-exceptions": "error",
+		"sonarjs/no-implicit-global": "error",
+		"sonarjs/no-incomplete-assertions": "error",
 		"sonarjs/no-internal-api-use": "error",
+		"sonarjs/no-interpolation-in-inline-snapshots": "error",
 		"sonarjs/no-invariant-returns": "error",
 		"sonarjs/no-inverted-boolean-check": "error",
+		"sonarjs/no-labels": "error",
 		"sonarjs/no-literal-call": "error",
 		"sonarjs/no-mime-sniff": "error",
+		"sonarjs/no-mixed-completion-style": "error",
+		"sonarjs/no-mutate-reactive-state-in-updated-hook": "error",
+		"sonarjs/no-nested-incdec": "error",
 		"sonarjs/no-nested-switch": "error",
 		"sonarjs/no-nested-template-literals": "error",
 		"sonarjs/no-os-command-from-path": "error",
+		"sonarjs/no-parameter-reassignment": "error",
+		"sonarjs/no-primitive-wrappers": "error",
 		"sonarjs/no-redundant-assignments": "error",
 		"sonarjs/no-redundant-boolean": "error",
 		"sonarjs/no-redundant-jump": "error",
 		"sonarjs/no-referrer-policy": "error",
+		"sonarjs/no-same-argument-assert": "error",
 		"sonarjs/no-same-line-conditional": "error",
+		"sonarjs/no-session-cookies-on-static-assets": "error",
 		"sonarjs/no-sonar-comments": "error",
+		"sonarjs/no-table-as-layout": "error",
+		"sonarjs/no-unenclosed-multiline-block": "error",
+		"sonarjs/no-uniq-key": "error",
+		"sonarjs/no-unthrown-error": "error",
 		"sonarjs/no-unused-collection": "error",
 		"sonarjs/no-use-of-empty-return-value": "error",
 		"sonarjs/no-useless-catch": "error",
+		"sonarjs/no-useless-increment": "error",
+		"sonarjs/no-useless-react-setstate": "error",
+		"sonarjs/no-variable-usage-before-declaration": "error",
+		"sonarjs/no-vue-class-component": "error",
+		"sonarjs/no-vue-mixins": "error",
 		"sonarjs/no-weak-cipher": "error",
 		"sonarjs/no-weak-keys": "error",
 		"sonarjs/no-wildcard-import": "error",
 		"sonarjs/non-existent-operator": "error",
 		"sonarjs/object-alt-content": "error",
+		"sonarjs/prefer-cypress-should": "error",
+		"sonarjs/prefer-default-last": "error",
+		"sonarjs/prefer-native-axios-alternative": "error",
+		"sonarjs/prefer-native-jquery-alternative": "error",
+		"sonarjs/prefer-native-lodash-alternative": "error",
 		"sonarjs/prefer-object-literal": "error",
 		"sonarjs/prefer-promise-shorthand": "error",
 		"sonarjs/prefer-single-boolean-return": "error",
@@ -1326,12 +1419,21 @@
 		"sonarjs/public-static-readonly": "error",
 		"sonarjs/publicly-writable-directories": "error",
 		"sonarjs/redundant-type-aliases": "error",
+		"sonarjs/review-blockchain-mnemonic": "error",
 		"sonarjs/session-regeneration": "error",
+		"sonarjs/stable-tests": "error",
 		"sonarjs/stateful-regex": "error",
 		"sonarjs/strict-transport-security": "error",
+		"sonarjs/synchronous-suite-callback": "error",
 		"sonarjs/table-header": "error",
+		"sonarjs/table-header-reference": "error",
+		"sonarjs/test-check-exception": "error",
+		"sonarjs/testing-library-prefer-query-by-disappearance": "error",
+		"sonarjs/testing-library-query-assertion": "error",
 		"sonarjs/unverified-certificate": "error",
 		"sonarjs/unverified-hostname": "error",
+		"sonarjs/updated-const-var": "error",
+		"sonarjs/vitest-mock-at-module-scope": "error",
 		"sonarjs/weak-ssl": "error",
 		"sonarjs/x-powered-by": "error",
 		"sonarjs/xml-parser-xxe": "error",
@@ -1451,6 +1553,12 @@
 				"ignore": []
 			}
 		],
+		"unicorn/consistent-assert": "error",
+		"unicorn/consistent-compound-words": [
+			"error",
+			{}
+		],
+		"unicorn/consistent-date-clone": "error",
 		"unicorn/consistent-empty-array-spread": "error",
 		"unicorn/consistent-existence-index-check": "error",
 		"unicorn/consistent-function-scoping": [
@@ -1459,6 +1567,11 @@
 				"checkArrowFunctions": true
 			}
 		],
+		"unicorn/consistent-json-file-read": [
+			"error",
+			"string"
+		],
+		"unicorn/consistent-template-literal-escape": "error",
 		"unicorn/custom-error-definition": "error",
 		"unicorn/dom-node-dataset": [
 			"error",
@@ -1470,6 +1583,20 @@
 		"unicorn/escape-case": [
 			"error",
 			"uppercase"
+		],
+		"unicorn/expiring-todo-comments": [
+			"error",
+			{
+				"terms": [
+					"todo",
+					"fixme",
+					"xxx"
+				],
+				"ignore": [],
+				"checkDates": false,
+				"checkDatesOnPullRequests": false,
+				"allowWarningComments": true
+			}
 		],
 		"unicorn/explicit-length-check": [
 			"error",
@@ -1487,22 +1614,44 @@
 				}
 			}
 		],
+		"unicorn/isolated-functions": [
+			"error",
+			{
+				"functions": [
+					"makeSynchronous"
+				],
+				"selectors": [],
+				"comments": [
+					"@isolated"
+				],
+				"overrideGlobals": {}
+			}
+		],
 		"unicorn/new-for-builtins": "error",
 		"unicorn/no-abusive-eslint-disable": "error",
+		"unicorn/no-accessor-recursion": "error",
 		"unicorn/no-anonymous-default-export": "error",
+		"unicorn/no-array-fill-with-reference-type": "error",
+		"unicorn/no-array-from-fill": "error",
 		"unicorn/no-array-method-this-argument": "error",
 		"unicorn/no-await-expression-member": "error",
 		"unicorn/no-await-in-promise-methods": "error",
+		"unicorn/no-blob-to-file": "error",
+		"unicorn/no-canvas-to-image": "error",
+		"unicorn/no-confusing-array-splice": "error",
 		"unicorn/no-console-spaces": "error",
 		"unicorn/no-document-cookie": "error",
+		"unicorn/no-duplicate-set-values": "error",
 		"unicorn/no-empty-file": [
 			"error",
 			{
 				"allowComments": false
 			}
 		],
+		"unicorn/no-exports-in-scripts": "error",
 		"unicorn/no-for-loop": "error",
 		"unicorn/no-hex-escape": "error",
+		"unicorn/no-incorrect-query-selector": "error",
 		"unicorn/no-instanceof-builtins": [
 			"error",
 			{
@@ -1513,9 +1662,12 @@
 			}
 		],
 		"unicorn/no-invalid-fetch-options": "error",
+		"unicorn/no-invalid-file-input-accept": "error",
 		"unicorn/no-invalid-remove-event-listener": "error",
+		"unicorn/no-late-current-target-access": "error",
 		"unicorn/no-lonely-if": "error",
 		"unicorn/no-magic-array-flat-depth": "error",
+		"unicorn/no-named-default": "error",
 		"unicorn/no-negated-condition": "error",
 		"unicorn/no-negation-in-equality-check": "error",
 		"unicorn/no-new-array": "error",
@@ -1538,15 +1690,19 @@
 				"checkGlobalVariables": false
 			}
 		],
+		"unicorn/no-unnecessary-array-flat-depth": "error",
 		"unicorn/no-unnecessary-await": "error",
+		"unicorn/no-unnecessary-nested-ternary": "error",
 		"unicorn/no-unnecessary-polyfills": [
 			"error",
 			{}
 		],
+		"unicorn/no-unnecessary-slice-end": "error",
 		"unicorn/no-unreadable-array-destructuring": "error",
 		"unicorn/no-unreadable-iife": "error",
 		"unicorn/no-unused-properties": "error",
 		"unicorn/no-useless-fallback-in-spread": "error",
+		"unicorn/no-useless-iterator-to-array": "error",
 		"unicorn/no-useless-length-check": "error",
 		"unicorn/no-useless-promise-resolve-reject": "error",
 		"unicorn/no-useless-spread": "error",
@@ -1606,7 +1762,10 @@
 				"checkAllIndexAccess": false
 			}
 		],
+		"unicorn/prefer-bigint-literals": "error",
 		"unicorn/prefer-blob-reading-methods": "error",
+		"unicorn/prefer-class-fields": "error",
+		"unicorn/prefer-classlist-toggle": "error",
 		"unicorn/prefer-code-point": "error",
 		"unicorn/prefer-date-now": "error",
 		"unicorn/prefer-default-parameters": "error",
@@ -1620,10 +1779,13 @@
 				"checkUsedVariables": false
 			}
 		],
+		"unicorn/prefer-get-or-insert-computed": "error",
 		"unicorn/prefer-global-this": "error",
 		"unicorn/prefer-includes": "error",
+		"unicorn/prefer-iterator-to-array-at-end": "error",
 		"unicorn/prefer-keyboard-event-key": "error",
 		"unicorn/prefer-logical-operator-over-ternary": "error",
+		"unicorn/prefer-math-abs": "error",
 		"unicorn/prefer-math-min-max": "error",
 		"unicorn/prefer-math-trunc": "error",
 		"unicorn/prefer-modern-dom-apis": "error",
@@ -1656,15 +1818,25 @@
 				"allowWithVariables": false
 			}
 		],
+		"unicorn/prefer-queue-microtask": [
+			"error",
+			{
+				"checkSetImmediate": false,
+				"checkSetTimeout": false
+			}
+		],
 		"unicorn/prefer-reflect-apply": "error",
 		"unicorn/prefer-regexp-test": "error",
 		"unicorn/prefer-set-size": "error",
+		"unicorn/prefer-simple-condition-first": "error",
 		"unicorn/prefer-single-call": [
 			"error",
 			{
 				"ignore": []
 			}
 		],
+		"unicorn/prefer-string-match-all": "error",
+		"unicorn/prefer-string-pad-start-end": "error",
 		"unicorn/prefer-string-raw": "error",
 		"unicorn/prefer-string-replace-all": "error",
 		"unicorn/prefer-string-slice": "error",
@@ -1694,11 +1866,23 @@
 			"never"
 		],
 		"unicorn/require-array-join-separator": "error",
+		"unicorn/require-module-attributes": "error",
+		"unicorn/require-module-specifiers": "error",
 		"unicorn/require-number-to-fixed-digits-argument": "error",
+		"unicorn/require-passive-events": "error",
+		"unicorn/require-post-message-target-origin": "error",
+		"unicorn/string-content": [
+			"error",
+			{
+				"patterns": {},
+				"selectors": []
+			}
+		],
 		"unicorn/switch-case-braces": [
 			"error",
 			"always"
 		],
+		"unicorn/switch-case-break-position": "error",
 		"unicorn/text-encoding-identifier-case": [
 			"error",
 			{
@@ -1856,6 +2040,13 @@
 		],
 		"@typescript-eslint/ban-tslint-comment": "error",
 		"@typescript-eslint/class-literal-property-style": "error",
+		"@typescript-eslint/class-methods-use-this": [
+			"error",
+			{
+				"ignoreClassesThatImplementAnInterface": true,
+				"ignoreOverrideMethods": true
+			}
+		],
 		"@typescript-eslint/consistent-generic-constructors": "error",
 		"@typescript-eslint/consistent-indexed-object-style": "error",
 		"@typescript-eslint/consistent-type-assertions": "error",
@@ -2957,6 +3148,10 @@
 		"security/detect-pseudoRandomBytes": "error",
 		"simple-import-sort/exports": "error",
 		"simple-import-sort/imports": "error",
+		"sonarjs/arguments-usage": "error",
+		"sonarjs/assertions-in-test-cases": "error",
+		"sonarjs/async-test-assertions": "error",
+		"sonarjs/avoid-mutating-nested-properties-of-shallow-clones": "error",
 		"sonarjs/aws-apigateway-public-api": "error",
 		"sonarjs/aws-ec2-rds-dms-public": "error",
 		"sonarjs/aws-ec2-unencrypted-ebs-volume": "error",
@@ -2975,39 +3170,94 @@
 		"sonarjs/aws-sagemaker-unencrypted-notebook": "error",
 		"sonarjs/aws-sns-unencrypted-topics": "error",
 		"sonarjs/aws-sqs-unencrypted-queue": "error",
+		"sonarjs/block-scoped-var": "error",
 		"sonarjs/bool-param-default": "error",
+		"sonarjs/call-argument-line": "error",
+		"sonarjs/chai-determinate-assertion": "error",
+		"sonarjs/class-name": [
+			"error",
+			{
+				"format": "^\\$?[A-Z][a-zA-Z0-9]*$"
+			}
+		],
 		"sonarjs/cognitive-complexity": [
 			"warn",
 			25
 		],
 		"sonarjs/comma-or-logical-or-case": "error",
+		"sonarjs/comment-regex": [
+			"error",
+			{
+				"regularExpression": "",
+				"message": "The regular expression matches this comment.",
+				"flags": ""
+			}
+		],
+		"sonarjs/constructor-for-side-effects": "error",
+		"sonarjs/content-length": [
+			"error",
+			{
+				"fileUploadSizeLimit": 8000000,
+				"standardSizeLimit": 2000000
+			}
+		],
 		"sonarjs/content-security-policy": "error",
 		"sonarjs/cookie-no-httponly": "error",
 		"sonarjs/cors": "error",
 		"sonarjs/csrf": "error",
+		"sonarjs/disabled-timeout": "error",
+		"sonarjs/dynamically-constructed-templates": "error",
 		"sonarjs/elseif-without-else": "error",
 		"sonarjs/encryption-secure-mode": "error",
 		"sonarjs/file-permissions": "error",
 		"sonarjs/file-uploads": "error",
+		"sonarjs/for-in": "error",
+		"sonarjs/for-loop-increment-sign": "error",
+		"sonarjs/function-inside-loop": "error",
+		"sonarjs/future-reserved-words": "error",
+		"sonarjs/generator-without-yield": "error",
 		"sonarjs/hashing": "error",
+		"sonarjs/hooks-before-test-cases": "error",
+		"sonarjs/inconsistent-function-call": "error",
 		"sonarjs/insecure-cookie": "error",
 		"sonarjs/insecure-jwt-token": "error",
+		"sonarjs/inverted-assertion-arguments": "error",
+		"sonarjs/label-position": "error",
 		"sonarjs/link-with-target-blank": "error",
+		"sonarjs/links-identical-texts-different-targets": "error",
 		"sonarjs/max-switch-cases": [
 			"error",
 			30
 		],
+		"sonarjs/memoize-cache-key": "error",
 		"sonarjs/misplaced-loop-counter": "error",
 		"sonarjs/no-all-duplicated-branches": "error",
 		"sonarjs/no-angular-bypass-sanitization": "error",
+		"sonarjs/no-case-label-in-switch": "error",
 		"sonarjs/no-clear-text-protocols": "error",
+		"sonarjs/no-code-after-done": "error",
 		"sonarjs/no-collapsible-if": "error",
 		"sonarjs/no-dead-store": "error",
+		"sonarjs/no-debounce-throttle-in-render": "error",
+		"sonarjs/no-debug-commands-in-ui-tests": "error",
+		"sonarjs/no-default-utility-imports": "error",
+		"sonarjs/no-delete-var": "error",
+		"sonarjs/no-duplicate-in-composite": "error",
+		"sonarjs/no-duplicate-parameterized-test-case": "error",
+		"sonarjs/no-duplicate-test-title": "error",
 		"sonarjs/no-duplicated-branches": "error",
 		"sonarjs/no-element-overwrite": "error",
 		"sonarjs/no-empty-collection": "error",
+		"sonarjs/no-empty-parameterized-test-dataset": "error",
+		"sonarjs/no-empty-test-title": "error",
 		"sonarjs/no-equals-in-for-termination": "error",
+		"sonarjs/no-exclusive-tests": "error",
 		"sonarjs/no-extra-arguments": "error",
+		"sonarjs/no-fallthrough": "error",
+		"sonarjs/no-forced-browser-interaction": "error",
+		"sonarjs/no-function-declaration-in-block": "error",
+		"sonarjs/no-global-this": "error",
+		"sonarjs/no-globals-shadowing": "error",
 		"sonarjs/no-gratuitous-expressions": "error",
 		"sonarjs/no-hardcoded-ip": "error",
 		"sonarjs/no-hardcoded-passwords": [
@@ -3028,34 +3278,61 @@
 				"randomnessSensibility": 5
 			}
 		],
+		"sonarjs/no-hook-setter-in-body": "error",
 		"sonarjs/no-identical-conditions": "error",
 		"sonarjs/no-identical-expressions": "error",
 		"sonarjs/no-identical-functions": [
 			"error",
 			3
 		],
+		"sonarjs/no-ignored-exceptions": "error",
+		"sonarjs/no-implicit-global": "error",
+		"sonarjs/no-incomplete-assertions": "error",
 		"sonarjs/no-internal-api-use": "error",
+		"sonarjs/no-interpolation-in-inline-snapshots": "error",
 		"sonarjs/no-invariant-returns": "error",
 		"sonarjs/no-inverted-boolean-check": "error",
+		"sonarjs/no-labels": "error",
 		"sonarjs/no-literal-call": "error",
 		"sonarjs/no-mime-sniff": "error",
+		"sonarjs/no-mixed-completion-style": "error",
+		"sonarjs/no-mutate-reactive-state-in-updated-hook": "error",
+		"sonarjs/no-nested-incdec": "error",
 		"sonarjs/no-nested-switch": "error",
 		"sonarjs/no-nested-template-literals": "error",
 		"sonarjs/no-os-command-from-path": "error",
+		"sonarjs/no-parameter-reassignment": "error",
+		"sonarjs/no-primitive-wrappers": "error",
 		"sonarjs/no-redundant-assignments": "error",
 		"sonarjs/no-redundant-boolean": "error",
 		"sonarjs/no-redundant-jump": "error",
 		"sonarjs/no-referrer-policy": "error",
+		"sonarjs/no-same-argument-assert": "error",
 		"sonarjs/no-same-line-conditional": "error",
+		"sonarjs/no-session-cookies-on-static-assets": "error",
 		"sonarjs/no-sonar-comments": "error",
+		"sonarjs/no-table-as-layout": "error",
+		"sonarjs/no-unenclosed-multiline-block": "error",
+		"sonarjs/no-uniq-key": "error",
+		"sonarjs/no-unthrown-error": "error",
 		"sonarjs/no-unused-collection": "error",
 		"sonarjs/no-use-of-empty-return-value": "error",
 		"sonarjs/no-useless-catch": "error",
+		"sonarjs/no-useless-increment": "error",
+		"sonarjs/no-useless-react-setstate": "error",
+		"sonarjs/no-variable-usage-before-declaration": "error",
+		"sonarjs/no-vue-class-component": "error",
+		"sonarjs/no-vue-mixins": "error",
 		"sonarjs/no-weak-cipher": "error",
 		"sonarjs/no-weak-keys": "error",
 		"sonarjs/no-wildcard-import": "error",
 		"sonarjs/non-existent-operator": "error",
 		"sonarjs/object-alt-content": "error",
+		"sonarjs/prefer-cypress-should": "error",
+		"sonarjs/prefer-default-last": "error",
+		"sonarjs/prefer-native-axios-alternative": "error",
+		"sonarjs/prefer-native-jquery-alternative": "error",
+		"sonarjs/prefer-native-lodash-alternative": "error",
 		"sonarjs/prefer-object-literal": "error",
 		"sonarjs/prefer-promise-shorthand": "error",
 		"sonarjs/prefer-single-boolean-return": "error",
@@ -3065,12 +3342,21 @@
 		"sonarjs/public-static-readonly": "error",
 		"sonarjs/publicly-writable-directories": "error",
 		"sonarjs/redundant-type-aliases": "error",
+		"sonarjs/review-blockchain-mnemonic": "error",
 		"sonarjs/session-regeneration": "error",
+		"sonarjs/stable-tests": "error",
 		"sonarjs/stateful-regex": "error",
 		"sonarjs/strict-transport-security": "error",
+		"sonarjs/synchronous-suite-callback": "error",
 		"sonarjs/table-header": "error",
+		"sonarjs/table-header-reference": "error",
+		"sonarjs/test-check-exception": "error",
+		"sonarjs/testing-library-prefer-query-by-disappearance": "error",
+		"sonarjs/testing-library-query-assertion": "error",
 		"sonarjs/unverified-certificate": "error",
 		"sonarjs/unverified-hostname": "error",
+		"sonarjs/updated-const-var": "error",
+		"sonarjs/vitest-mock-at-module-scope": "error",
 		"sonarjs/weak-ssl": "error",
 		"sonarjs/x-powered-by": "error",
 		"sonarjs/xml-parser-xxe": "error",
@@ -3190,6 +3476,12 @@
 				"ignore": []
 			}
 		],
+		"unicorn/consistent-assert": "error",
+		"unicorn/consistent-compound-words": [
+			"error",
+			{}
+		],
+		"unicorn/consistent-date-clone": "error",
 		"unicorn/consistent-empty-array-spread": "error",
 		"unicorn/consistent-existence-index-check": "error",
 		"unicorn/consistent-function-scoping": [
@@ -3198,6 +3490,11 @@
 				"checkArrowFunctions": true
 			}
 		],
+		"unicorn/consistent-json-file-read": [
+			"error",
+			"string"
+		],
+		"unicorn/consistent-template-literal-escape": "error",
 		"unicorn/custom-error-definition": "error",
 		"unicorn/dom-node-dataset": [
 			"error",
@@ -3209,6 +3506,20 @@
 		"unicorn/escape-case": [
 			"error",
 			"uppercase"
+		],
+		"unicorn/expiring-todo-comments": [
+			"error",
+			{
+				"terms": [
+					"todo",
+					"fixme",
+					"xxx"
+				],
+				"ignore": [],
+				"checkDates": false,
+				"checkDatesOnPullRequests": false,
+				"allowWarningComments": true
+			}
 		],
 		"unicorn/explicit-length-check": [
 			"error",
@@ -3226,22 +3537,44 @@
 				}
 			}
 		],
+		"unicorn/isolated-functions": [
+			"error",
+			{
+				"functions": [
+					"makeSynchronous"
+				],
+				"selectors": [],
+				"comments": [
+					"@isolated"
+				],
+				"overrideGlobals": {}
+			}
+		],
 		"unicorn/new-for-builtins": "error",
 		"unicorn/no-abusive-eslint-disable": "error",
+		"unicorn/no-accessor-recursion": "error",
 		"unicorn/no-anonymous-default-export": "error",
+		"unicorn/no-array-fill-with-reference-type": "error",
+		"unicorn/no-array-from-fill": "error",
 		"unicorn/no-array-method-this-argument": "error",
 		"unicorn/no-await-expression-member": "error",
 		"unicorn/no-await-in-promise-methods": "error",
+		"unicorn/no-blob-to-file": "error",
+		"unicorn/no-canvas-to-image": "error",
+		"unicorn/no-confusing-array-splice": "error",
 		"unicorn/no-console-spaces": "error",
 		"unicorn/no-document-cookie": "error",
+		"unicorn/no-duplicate-set-values": "error",
 		"unicorn/no-empty-file": [
 			"error",
 			{
 				"allowComments": false
 			}
 		],
+		"unicorn/no-exports-in-scripts": "error",
 		"unicorn/no-for-loop": "error",
 		"unicorn/no-hex-escape": "error",
+		"unicorn/no-incorrect-query-selector": "error",
 		"unicorn/no-instanceof-builtins": [
 			"error",
 			{
@@ -3252,9 +3585,12 @@
 			}
 		],
 		"unicorn/no-invalid-fetch-options": "error",
+		"unicorn/no-invalid-file-input-accept": "error",
 		"unicorn/no-invalid-remove-event-listener": "error",
+		"unicorn/no-late-current-target-access": "error",
 		"unicorn/no-lonely-if": "error",
 		"unicorn/no-magic-array-flat-depth": "error",
+		"unicorn/no-named-default": "error",
 		"unicorn/no-negated-condition": "error",
 		"unicorn/no-negation-in-equality-check": "error",
 		"unicorn/no-new-array": "error",
@@ -3277,15 +3613,19 @@
 				"checkGlobalVariables": false
 			}
 		],
+		"unicorn/no-unnecessary-array-flat-depth": "error",
 		"unicorn/no-unnecessary-await": "error",
+		"unicorn/no-unnecessary-nested-ternary": "error",
 		"unicorn/no-unnecessary-polyfills": [
 			"error",
 			{}
 		],
+		"unicorn/no-unnecessary-slice-end": "error",
 		"unicorn/no-unreadable-array-destructuring": "error",
 		"unicorn/no-unreadable-iife": "error",
 		"unicorn/no-unused-properties": "error",
 		"unicorn/no-useless-fallback-in-spread": "error",
+		"unicorn/no-useless-iterator-to-array": "error",
 		"unicorn/no-useless-length-check": "error",
 		"unicorn/no-useless-promise-resolve-reject": "error",
 		"unicorn/no-useless-spread": "error",
@@ -3345,7 +3685,10 @@
 				"checkAllIndexAccess": false
 			}
 		],
+		"unicorn/prefer-bigint-literals": "error",
 		"unicorn/prefer-blob-reading-methods": "error",
+		"unicorn/prefer-class-fields": "error",
+		"unicorn/prefer-classlist-toggle": "error",
 		"unicorn/prefer-code-point": "error",
 		"unicorn/prefer-date-now": "error",
 		"unicorn/prefer-default-parameters": "error",
@@ -3359,10 +3702,13 @@
 				"checkUsedVariables": false
 			}
 		],
+		"unicorn/prefer-get-or-insert-computed": "error",
 		"unicorn/prefer-global-this": "error",
 		"unicorn/prefer-includes": "error",
+		"unicorn/prefer-iterator-to-array-at-end": "error",
 		"unicorn/prefer-keyboard-event-key": "error",
 		"unicorn/prefer-logical-operator-over-ternary": "error",
+		"unicorn/prefer-math-abs": "error",
 		"unicorn/prefer-math-min-max": "error",
 		"unicorn/prefer-math-trunc": "error",
 		"unicorn/prefer-modern-dom-apis": "error",
@@ -3395,15 +3741,25 @@
 				"allowWithVariables": false
 			}
 		],
+		"unicorn/prefer-queue-microtask": [
+			"error",
+			{
+				"checkSetImmediate": false,
+				"checkSetTimeout": false
+			}
+		],
 		"unicorn/prefer-reflect-apply": "error",
 		"unicorn/prefer-regexp-test": "error",
 		"unicorn/prefer-set-size": "error",
+		"unicorn/prefer-simple-condition-first": "error",
 		"unicorn/prefer-single-call": [
 			"error",
 			{
 				"ignore": []
 			}
 		],
+		"unicorn/prefer-string-match-all": "error",
+		"unicorn/prefer-string-pad-start-end": "error",
 		"unicorn/prefer-string-raw": "error",
 		"unicorn/prefer-string-replace-all": "error",
 		"unicorn/prefer-string-slice": "error",
@@ -3433,11 +3789,23 @@
 			"never"
 		],
 		"unicorn/require-array-join-separator": "error",
+		"unicorn/require-module-attributes": "error",
+		"unicorn/require-module-specifiers": "error",
 		"unicorn/require-number-to-fixed-digits-argument": "error",
+		"unicorn/require-passive-events": "error",
+		"unicorn/require-post-message-target-origin": "error",
+		"unicorn/string-content": [
+			"error",
+			{
+				"patterns": {},
+				"selectors": []
+			}
+		],
 		"unicorn/switch-case-braces": [
 			"error",
 			"always"
 		],
+		"unicorn/switch-case-break-position": "error",
 		"unicorn/text-encoding-identifier-case": [
 			"error",
 			{
@@ -3610,6 +3978,13 @@
 		],
 		"@typescript-eslint/ban-tslint-comment": "error",
 		"@typescript-eslint/class-literal-property-style": "error",
+		"@typescript-eslint/class-methods-use-this": [
+			"error",
+			{
+				"ignoreClassesThatImplementAnInterface": true,
+				"ignoreOverrideMethods": true
+			}
+		],
 		"@typescript-eslint/consistent-generic-constructors": "error",
 		"@typescript-eslint/consistent-indexed-object-style": "error",
 		"@typescript-eslint/consistent-type-assertions": "error",
@@ -4712,6 +5087,10 @@
 		"security/detect-pseudoRandomBytes": "error",
 		"simple-import-sort/exports": "error",
 		"simple-import-sort/imports": "error",
+		"sonarjs/arguments-usage": "error",
+		"sonarjs/assertions-in-test-cases": "error",
+		"sonarjs/async-test-assertions": "error",
+		"sonarjs/avoid-mutating-nested-properties-of-shallow-clones": "error",
 		"sonarjs/aws-apigateway-public-api": "error",
 		"sonarjs/aws-ec2-rds-dms-public": "error",
 		"sonarjs/aws-ec2-unencrypted-ebs-volume": "error",
@@ -4730,39 +5109,94 @@
 		"sonarjs/aws-sagemaker-unencrypted-notebook": "error",
 		"sonarjs/aws-sns-unencrypted-topics": "error",
 		"sonarjs/aws-sqs-unencrypted-queue": "error",
+		"sonarjs/block-scoped-var": "error",
 		"sonarjs/bool-param-default": "error",
+		"sonarjs/call-argument-line": "error",
+		"sonarjs/chai-determinate-assertion": "error",
+		"sonarjs/class-name": [
+			"error",
+			{
+				"format": "^\\$?[A-Z][a-zA-Z0-9]*$"
+			}
+		],
 		"sonarjs/cognitive-complexity": [
 			"warn",
 			25
 		],
 		"sonarjs/comma-or-logical-or-case": "error",
+		"sonarjs/comment-regex": [
+			"error",
+			{
+				"regularExpression": "",
+				"message": "The regular expression matches this comment.",
+				"flags": ""
+			}
+		],
+		"sonarjs/constructor-for-side-effects": "error",
+		"sonarjs/content-length": [
+			"error",
+			{
+				"fileUploadSizeLimit": 8000000,
+				"standardSizeLimit": 2000000
+			}
+		],
 		"sonarjs/content-security-policy": "error",
 		"sonarjs/cookie-no-httponly": "error",
 		"sonarjs/cors": "error",
 		"sonarjs/csrf": "error",
+		"sonarjs/disabled-timeout": "error",
+		"sonarjs/dynamically-constructed-templates": "error",
 		"sonarjs/elseif-without-else": "error",
 		"sonarjs/encryption-secure-mode": "error",
 		"sonarjs/file-permissions": "error",
 		"sonarjs/file-uploads": "error",
+		"sonarjs/for-in": "error",
+		"sonarjs/for-loop-increment-sign": "error",
+		"sonarjs/function-inside-loop": "error",
+		"sonarjs/future-reserved-words": "error",
+		"sonarjs/generator-without-yield": "error",
 		"sonarjs/hashing": "error",
+		"sonarjs/hooks-before-test-cases": "error",
+		"sonarjs/inconsistent-function-call": "error",
 		"sonarjs/insecure-cookie": "error",
 		"sonarjs/insecure-jwt-token": "error",
+		"sonarjs/inverted-assertion-arguments": "error",
+		"sonarjs/label-position": "error",
 		"sonarjs/link-with-target-blank": "error",
+		"sonarjs/links-identical-texts-different-targets": "error",
 		"sonarjs/max-switch-cases": [
 			"error",
 			30
 		],
+		"sonarjs/memoize-cache-key": "error",
 		"sonarjs/misplaced-loop-counter": "error",
 		"sonarjs/no-all-duplicated-branches": "error",
 		"sonarjs/no-angular-bypass-sanitization": "error",
+		"sonarjs/no-case-label-in-switch": "error",
 		"sonarjs/no-clear-text-protocols": "error",
+		"sonarjs/no-code-after-done": "error",
 		"sonarjs/no-collapsible-if": "error",
 		"sonarjs/no-dead-store": "error",
+		"sonarjs/no-debounce-throttle-in-render": "error",
+		"sonarjs/no-debug-commands-in-ui-tests": "error",
+		"sonarjs/no-default-utility-imports": "error",
+		"sonarjs/no-delete-var": "error",
+		"sonarjs/no-duplicate-in-composite": "error",
+		"sonarjs/no-duplicate-parameterized-test-case": "error",
+		"sonarjs/no-duplicate-test-title": "error",
 		"sonarjs/no-duplicated-branches": "error",
 		"sonarjs/no-element-overwrite": "error",
 		"sonarjs/no-empty-collection": "error",
+		"sonarjs/no-empty-parameterized-test-dataset": "error",
+		"sonarjs/no-empty-test-title": "error",
 		"sonarjs/no-equals-in-for-termination": "error",
+		"sonarjs/no-exclusive-tests": "error",
 		"sonarjs/no-extra-arguments": "error",
+		"sonarjs/no-fallthrough": "error",
+		"sonarjs/no-forced-browser-interaction": "error",
+		"sonarjs/no-function-declaration-in-block": "error",
+		"sonarjs/no-global-this": "error",
+		"sonarjs/no-globals-shadowing": "error",
 		"sonarjs/no-gratuitous-expressions": "error",
 		"sonarjs/no-hardcoded-ip": "error",
 		"sonarjs/no-hardcoded-passwords": [
@@ -4783,34 +5217,61 @@
 				"randomnessSensibility": 5
 			}
 		],
+		"sonarjs/no-hook-setter-in-body": "error",
 		"sonarjs/no-identical-conditions": "error",
 		"sonarjs/no-identical-expressions": "error",
 		"sonarjs/no-identical-functions": [
 			"error",
 			3
 		],
+		"sonarjs/no-ignored-exceptions": "error",
+		"sonarjs/no-implicit-global": "error",
+		"sonarjs/no-incomplete-assertions": "error",
 		"sonarjs/no-internal-api-use": "error",
+		"sonarjs/no-interpolation-in-inline-snapshots": "error",
 		"sonarjs/no-invariant-returns": "error",
 		"sonarjs/no-inverted-boolean-check": "error",
+		"sonarjs/no-labels": "error",
 		"sonarjs/no-literal-call": "error",
 		"sonarjs/no-mime-sniff": "error",
+		"sonarjs/no-mixed-completion-style": "error",
+		"sonarjs/no-mutate-reactive-state-in-updated-hook": "error",
+		"sonarjs/no-nested-incdec": "error",
 		"sonarjs/no-nested-switch": "error",
 		"sonarjs/no-nested-template-literals": "error",
 		"sonarjs/no-os-command-from-path": "error",
+		"sonarjs/no-parameter-reassignment": "error",
+		"sonarjs/no-primitive-wrappers": "error",
 		"sonarjs/no-redundant-assignments": "error",
 		"sonarjs/no-redundant-boolean": "error",
 		"sonarjs/no-redundant-jump": "error",
 		"sonarjs/no-referrer-policy": "error",
+		"sonarjs/no-same-argument-assert": "error",
 		"sonarjs/no-same-line-conditional": "error",
+		"sonarjs/no-session-cookies-on-static-assets": "error",
 		"sonarjs/no-sonar-comments": "error",
+		"sonarjs/no-table-as-layout": "error",
+		"sonarjs/no-unenclosed-multiline-block": "error",
+		"sonarjs/no-uniq-key": "error",
+		"sonarjs/no-unthrown-error": "error",
 		"sonarjs/no-unused-collection": "error",
 		"sonarjs/no-use-of-empty-return-value": "error",
 		"sonarjs/no-useless-catch": "error",
+		"sonarjs/no-useless-increment": "error",
+		"sonarjs/no-useless-react-setstate": "error",
+		"sonarjs/no-variable-usage-before-declaration": "error",
+		"sonarjs/no-vue-class-component": "error",
+		"sonarjs/no-vue-mixins": "error",
 		"sonarjs/no-weak-cipher": "error",
 		"sonarjs/no-weak-keys": "error",
 		"sonarjs/no-wildcard-import": "error",
 		"sonarjs/non-existent-operator": "error",
 		"sonarjs/object-alt-content": "error",
+		"sonarjs/prefer-cypress-should": "error",
+		"sonarjs/prefer-default-last": "error",
+		"sonarjs/prefer-native-axios-alternative": "error",
+		"sonarjs/prefer-native-jquery-alternative": "error",
+		"sonarjs/prefer-native-lodash-alternative": "error",
 		"sonarjs/prefer-object-literal": "error",
 		"sonarjs/prefer-promise-shorthand": "error",
 		"sonarjs/prefer-single-boolean-return": "error",
@@ -4820,12 +5281,21 @@
 		"sonarjs/public-static-readonly": "error",
 		"sonarjs/publicly-writable-directories": "error",
 		"sonarjs/redundant-type-aliases": "error",
+		"sonarjs/review-blockchain-mnemonic": "error",
 		"sonarjs/session-regeneration": "error",
+		"sonarjs/stable-tests": "error",
 		"sonarjs/stateful-regex": "error",
 		"sonarjs/strict-transport-security": "error",
+		"sonarjs/synchronous-suite-callback": "error",
 		"sonarjs/table-header": "error",
+		"sonarjs/table-header-reference": "error",
+		"sonarjs/test-check-exception": "error",
+		"sonarjs/testing-library-prefer-query-by-disappearance": "error",
+		"sonarjs/testing-library-query-assertion": "error",
 		"sonarjs/unverified-certificate": "error",
 		"sonarjs/unverified-hostname": "error",
+		"sonarjs/updated-const-var": "error",
+		"sonarjs/vitest-mock-at-module-scope": "error",
 		"sonarjs/weak-ssl": "error",
 		"sonarjs/x-powered-by": "error",
 		"sonarjs/xml-parser-xxe": "error",
@@ -4945,6 +5415,12 @@
 				"ignore": []
 			}
 		],
+		"unicorn/consistent-assert": "error",
+		"unicorn/consistent-compound-words": [
+			"error",
+			{}
+		],
+		"unicorn/consistent-date-clone": "error",
 		"unicorn/consistent-empty-array-spread": "error",
 		"unicorn/consistent-existence-index-check": "error",
 		"unicorn/consistent-function-scoping": [
@@ -4953,6 +5429,11 @@
 				"checkArrowFunctions": true
 			}
 		],
+		"unicorn/consistent-json-file-read": [
+			"error",
+			"string"
+		],
+		"unicorn/consistent-template-literal-escape": "error",
 		"unicorn/custom-error-definition": "error",
 		"unicorn/dom-node-dataset": [
 			"error",
@@ -4964,6 +5445,20 @@
 		"unicorn/escape-case": [
 			"error",
 			"uppercase"
+		],
+		"unicorn/expiring-todo-comments": [
+			"error",
+			{
+				"terms": [
+					"todo",
+					"fixme",
+					"xxx"
+				],
+				"ignore": [],
+				"checkDates": false,
+				"checkDatesOnPullRequests": false,
+				"allowWarningComments": true
+			}
 		],
 		"unicorn/explicit-length-check": [
 			"error",
@@ -4981,22 +5476,44 @@
 				}
 			}
 		],
+		"unicorn/isolated-functions": [
+			"error",
+			{
+				"functions": [
+					"makeSynchronous"
+				],
+				"selectors": [],
+				"comments": [
+					"@isolated"
+				],
+				"overrideGlobals": {}
+			}
+		],
 		"unicorn/new-for-builtins": "error",
 		"unicorn/no-abusive-eslint-disable": "error",
+		"unicorn/no-accessor-recursion": "error",
 		"unicorn/no-anonymous-default-export": "error",
+		"unicorn/no-array-fill-with-reference-type": "error",
+		"unicorn/no-array-from-fill": "error",
 		"unicorn/no-array-method-this-argument": "error",
 		"unicorn/no-await-expression-member": "error",
 		"unicorn/no-await-in-promise-methods": "error",
+		"unicorn/no-blob-to-file": "error",
+		"unicorn/no-canvas-to-image": "error",
+		"unicorn/no-confusing-array-splice": "error",
 		"unicorn/no-console-spaces": "error",
 		"unicorn/no-document-cookie": "error",
+		"unicorn/no-duplicate-set-values": "error",
 		"unicorn/no-empty-file": [
 			"error",
 			{
 				"allowComments": false
 			}
 		],
+		"unicorn/no-exports-in-scripts": "error",
 		"unicorn/no-for-loop": "error",
 		"unicorn/no-hex-escape": "error",
+		"unicorn/no-incorrect-query-selector": "error",
 		"unicorn/no-instanceof-builtins": [
 			"error",
 			{
@@ -5007,9 +5524,12 @@
 			}
 		],
 		"unicorn/no-invalid-fetch-options": "error",
+		"unicorn/no-invalid-file-input-accept": "error",
 		"unicorn/no-invalid-remove-event-listener": "error",
+		"unicorn/no-late-current-target-access": "error",
 		"unicorn/no-lonely-if": "error",
 		"unicorn/no-magic-array-flat-depth": "error",
+		"unicorn/no-named-default": "error",
 		"unicorn/no-negated-condition": "error",
 		"unicorn/no-negation-in-equality-check": "error",
 		"unicorn/no-new-array": "error",
@@ -5032,15 +5552,19 @@
 				"checkGlobalVariables": false
 			}
 		],
+		"unicorn/no-unnecessary-array-flat-depth": "error",
 		"unicorn/no-unnecessary-await": "error",
+		"unicorn/no-unnecessary-nested-ternary": "error",
 		"unicorn/no-unnecessary-polyfills": [
 			"error",
 			{}
 		],
+		"unicorn/no-unnecessary-slice-end": "error",
 		"unicorn/no-unreadable-array-destructuring": "error",
 		"unicorn/no-unreadable-iife": "error",
 		"unicorn/no-unused-properties": "error",
 		"unicorn/no-useless-fallback-in-spread": "error",
+		"unicorn/no-useless-iterator-to-array": "error",
 		"unicorn/no-useless-length-check": "error",
 		"unicorn/no-useless-promise-resolve-reject": "error",
 		"unicorn/no-useless-spread": "error",
@@ -5100,7 +5624,10 @@
 				"checkAllIndexAccess": false
 			}
 		],
+		"unicorn/prefer-bigint-literals": "error",
 		"unicorn/prefer-blob-reading-methods": "error",
+		"unicorn/prefer-class-fields": "error",
+		"unicorn/prefer-classlist-toggle": "error",
 		"unicorn/prefer-code-point": "error",
 		"unicorn/prefer-date-now": "error",
 		"unicorn/prefer-default-parameters": "error",
@@ -5114,10 +5641,13 @@
 				"checkUsedVariables": false
 			}
 		],
+		"unicorn/prefer-get-or-insert-computed": "error",
 		"unicorn/prefer-global-this": "error",
 		"unicorn/prefer-includes": "error",
+		"unicorn/prefer-iterator-to-array-at-end": "error",
 		"unicorn/prefer-keyboard-event-key": "error",
 		"unicorn/prefer-logical-operator-over-ternary": "error",
+		"unicorn/prefer-math-abs": "error",
 		"unicorn/prefer-math-min-max": "error",
 		"unicorn/prefer-math-trunc": "error",
 		"unicorn/prefer-modern-dom-apis": "error",
@@ -5150,15 +5680,25 @@
 				"allowWithVariables": false
 			}
 		],
+		"unicorn/prefer-queue-microtask": [
+			"error",
+			{
+				"checkSetImmediate": false,
+				"checkSetTimeout": false
+			}
+		],
 		"unicorn/prefer-reflect-apply": "error",
 		"unicorn/prefer-regexp-test": "error",
 		"unicorn/prefer-set-size": "error",
+		"unicorn/prefer-simple-condition-first": "error",
 		"unicorn/prefer-single-call": [
 			"error",
 			{
 				"ignore": []
 			}
 		],
+		"unicorn/prefer-string-match-all": "error",
+		"unicorn/prefer-string-pad-start-end": "error",
 		"unicorn/prefer-string-raw": "error",
 		"unicorn/prefer-string-replace-all": "error",
 		"unicorn/prefer-string-slice": "error",
@@ -5188,11 +5728,23 @@
 			"never"
 		],
 		"unicorn/require-array-join-separator": "error",
+		"unicorn/require-module-attributes": "error",
+		"unicorn/require-module-specifiers": "error",
 		"unicorn/require-number-to-fixed-digits-argument": "error",
+		"unicorn/require-passive-events": "error",
+		"unicorn/require-post-message-target-origin": "error",
+		"unicorn/string-content": [
+			"error",
+			{
+				"patterns": {},
+				"selectors": []
+			}
+		],
 		"unicorn/switch-case-braces": [
 			"error",
 			"always"
 		],
+		"unicorn/switch-case-break-position": "error",
 		"unicorn/text-encoding-identifier-case": [
 			"error",
 			{
@@ -5351,6 +5903,13 @@
 		],
 		"@typescript-eslint/ban-tslint-comment": "error",
 		"@typescript-eslint/class-literal-property-style": "error",
+		"@typescript-eslint/class-methods-use-this": [
+			"error",
+			{
+				"ignoreClassesThatImplementAnInterface": true,
+				"ignoreOverrideMethods": true
+			}
+		],
 		"@typescript-eslint/consistent-generic-constructors": "error",
 		"@typescript-eslint/consistent-indexed-object-style": "error",
 		"@typescript-eslint/consistent-return": [
@@ -6498,6 +7057,11 @@
 		"simple-import-sort/imports": "error",
 		"sonarjs/anchor-precedence": "error",
 		"sonarjs/arguments-order": "error",
+		"sonarjs/arguments-usage": "error",
+		"sonarjs/array-callback-without-return": "error",
+		"sonarjs/assertions-in-test-cases": "error",
+		"sonarjs/async-test-assertions": "error",
+		"sonarjs/avoid-mutating-nested-properties-of-shallow-clones": "error",
 		"sonarjs/aws-apigateway-public-api": "error",
 		"sonarjs/aws-ec2-rds-dms-public": "error",
 		"sonarjs/aws-ec2-unencrypted-ebs-volume": "error",
@@ -6516,49 +7080,124 @@
 		"sonarjs/aws-sagemaker-unencrypted-notebook": "error",
 		"sonarjs/aws-sns-unencrypted-topics": "error",
 		"sonarjs/aws-sqs-unencrypted-queue": "error",
+		"sonarjs/bitwise-operators": "error",
+		"sonarjs/block-scoped-var": "error",
 		"sonarjs/bool-param-default": "error",
+		"sonarjs/call-argument-line": "error",
+		"sonarjs/chai-determinate-assertion": "error",
+		"sonarjs/class-name": [
+			"error",
+			{
+				"format": "^\\$?[A-Z][a-zA-Z0-9]*$"
+			}
+		],
+		"sonarjs/class-prototype": "error",
 		"sonarjs/cognitive-complexity": [
 			"warn",
 			25
 		],
 		"sonarjs/comma-or-logical-or-case": "error",
+		"sonarjs/comment-regex": [
+			"error",
+			{
+				"regularExpression": "",
+				"message": "The regular expression matches this comment.",
+				"flags": ""
+			}
+		],
 		"sonarjs/concise-regex": "error",
+		"sonarjs/constructor-for-side-effects": "error",
+		"sonarjs/content-length": [
+			"error",
+			{
+				"fileUploadSizeLimit": 8000000,
+				"standardSizeLimit": 2000000
+			}
+		],
 		"sonarjs/content-security-policy": "error",
 		"sonarjs/cookie-no-httponly": "error",
 		"sonarjs/cors": "error",
 		"sonarjs/csrf": "error",
 		"sonarjs/disabled-auto-escaping": "error",
 		"sonarjs/disabled-resource-integrity": "error",
+		"sonarjs/disabled-timeout": "error",
+		"sonarjs/dompurify-unsafe-config": "error",
+		"sonarjs/duplicates-in-character-class": "error",
+		"sonarjs/dynamically-constructed-templates": "error",
 		"sonarjs/elseif-without-else": "error",
 		"sonarjs/empty-string-repetition": "error",
 		"sonarjs/encryption-secure-mode": "error",
+		"sonarjs/existing-groups": "error",
 		"sonarjs/file-permissions": "error",
 		"sonarjs/file-uploads": "error",
+		"sonarjs/for-in": "error",
+		"sonarjs/for-loop-increment-sign": "error",
+		"sonarjs/function-inside-loop": "error",
 		"sonarjs/function-return-type": "error",
+		"sonarjs/future-reserved-words": "error",
+		"sonarjs/generator-without-yield": "error",
 		"sonarjs/hashing": "error",
+		"sonarjs/hooks-before-test-cases": "error",
+		"sonarjs/in-operator-type-error": "error",
+		"sonarjs/inconsistent-function-call": "error",
+		"sonarjs/index-of-compare-to-positive-number": "error",
 		"sonarjs/insecure-cookie": "error",
 		"sonarjs/insecure-jwt-token": "error",
+		"sonarjs/inverted-assertion-arguments": "error",
+		"sonarjs/jsx-no-leaked-render": "error",
+		"sonarjs/label-position": "error",
 		"sonarjs/link-with-target-blank": "error",
+		"sonarjs/links-identical-texts-different-targets": "error",
 		"sonarjs/max-switch-cases": [
 			"error",
 			30
 		],
+		"sonarjs/memoize-cache-key": "error",
 		"sonarjs/misplaced-loop-counter": "error",
+		"sonarjs/new-operator-misuse": [
+			"error",
+			{
+				"considerJSDoc": false
+			}
+		],
 		"sonarjs/no-all-duplicated-branches": "error",
 		"sonarjs/no-alphabetical-sort": "error",
 		"sonarjs/no-angular-bypass-sanitization": "error",
 		"sonarjs/no-array-delete": "error",
+		"sonarjs/no-associative-arrays": "error",
 		"sonarjs/no-async-constructor": "error",
+		"sonarjs/no-case-label-in-switch": "error",
 		"sonarjs/no-clear-text-protocols": "error",
+		"sonarjs/no-code-after-done": "error",
 		"sonarjs/no-collapsible-if": "error",
 		"sonarjs/no-collection-size-mischeck": "error",
+		"sonarjs/no-control-regex": "error",
 		"sonarjs/no-dead-store": "error",
+		"sonarjs/no-debounce-throttle-in-render": "error",
+		"sonarjs/no-debug-commands-in-ui-tests": "error",
+		"sonarjs/no-default-utility-imports": "error",
+		"sonarjs/no-delete-var": "error",
+		"sonarjs/no-duplicate-in-composite": "error",
+		"sonarjs/no-duplicate-parameterized-test-case": "error",
+		"sonarjs/no-duplicate-test-title": "error",
 		"sonarjs/no-duplicated-branches": "error",
 		"sonarjs/no-element-overwrite": "error",
 		"sonarjs/no-empty-after-reluctant": "error",
+		"sonarjs/no-empty-alternatives": "error",
+		"sonarjs/no-empty-character-class": "error",
 		"sonarjs/no-empty-collection": "error",
+		"sonarjs/no-empty-group": "error",
+		"sonarjs/no-empty-parameterized-test-dataset": "error",
+		"sonarjs/no-empty-test-title": "error",
 		"sonarjs/no-equals-in-for-termination": "error",
+		"sonarjs/no-exclusive-tests": "error",
 		"sonarjs/no-extra-arguments": "error",
+		"sonarjs/no-fallthrough": "error",
+		"sonarjs/no-for-in-iterable": "error",
+		"sonarjs/no-forced-browser-interaction": "error",
+		"sonarjs/no-function-declaration-in-block": "error",
+		"sonarjs/no-global-this": "error",
+		"sonarjs/no-globals-shadowing": "error",
 		"sonarjs/no-gratuitous-expressions": "error",
 		"sonarjs/no-hardcoded-ip": "error",
 		"sonarjs/no-hardcoded-passwords": [
@@ -6579,43 +7218,80 @@
 				"randomnessSensibility": 5
 			}
 		],
+		"sonarjs/no-hook-setter-in-body": "error",
 		"sonarjs/no-identical-conditions": "error",
 		"sonarjs/no-identical-expressions": "error",
 		"sonarjs/no-identical-functions": [
 			"error",
 			3
 		],
+		"sonarjs/no-ignored-exceptions": "error",
 		"sonarjs/no-ignored-return": "error",
+		"sonarjs/no-implicit-global": "error",
 		"sonarjs/no-in-misuse": "error",
+		"sonarjs/no-incompatible-assertion-types": "error",
+		"sonarjs/no-incomplete-assertions": "error",
+		"sonarjs/no-incorrect-string-concat": "error",
 		"sonarjs/no-internal-api-use": "error",
+		"sonarjs/no-interpolation-in-inline-snapshots": "error",
+		"sonarjs/no-invalid-regexp": "error",
 		"sonarjs/no-invariant-returns": "error",
 		"sonarjs/no-inverted-boolean-check": "error",
+		"sonarjs/no-labels": "error",
 		"sonarjs/no-literal-call": "error",
 		"sonarjs/no-mime-sniff": "error",
 		"sonarjs/no-misleading-array-reverse": "error",
+		"sonarjs/no-misleading-character-class": "error",
+		"sonarjs/no-mixed-completion-style": "error",
+		"sonarjs/no-mutate-reactive-state-in-updated-hook": "error",
+		"sonarjs/no-nested-incdec": "error",
 		"sonarjs/no-nested-switch": "error",
 		"sonarjs/no-nested-template-literals": "error",
 		"sonarjs/no-os-command-from-path": "error",
+		"sonarjs/no-parameter-reassignment": "error",
+		"sonarjs/no-primitive-wrappers": "error",
 		"sonarjs/no-redundant-assignments": "error",
 		"sonarjs/no-redundant-boolean": "error",
 		"sonarjs/no-redundant-jump": "error",
 		"sonarjs/no-referrer-policy": "error",
+		"sonarjs/no-regex-spaces": "error",
+		"sonarjs/no-return-type-any": "error",
+		"sonarjs/no-same-argument-assert": "error",
 		"sonarjs/no-same-line-conditional": "error",
+		"sonarjs/no-selector-parameter": "error",
+		"sonarjs/no-session-cookies-on-static-assets": "error",
 		"sonarjs/no-small-switch": "error",
 		"sonarjs/no-sonar-comments": "error",
+		"sonarjs/no-table-as-layout": "error",
 		"sonarjs/no-try-promise": "error",
 		"sonarjs/no-undefined-argument": "error",
+		"sonarjs/no-unenclosed-multiline-block": "error",
+		"sonarjs/no-uniq-key": "error",
+		"sonarjs/no-unthrown-error": "error",
 		"sonarjs/no-unused-collection": "error",
 		"sonarjs/no-use-of-empty-return-value": "error",
 		"sonarjs/no-useless-catch": "error",
+		"sonarjs/no-useless-increment": "error",
 		"sonarjs/no-useless-intersection": "error",
+		"sonarjs/no-useless-react-setstate": "error",
+		"sonarjs/no-variable-usage-before-declaration": "error",
+		"sonarjs/no-vue-class-component": "error",
+		"sonarjs/no-vue-mixins": "error",
 		"sonarjs/no-weak-cipher": "error",
 		"sonarjs/no-weak-keys": "error",
 		"sonarjs/no-wildcard-import": "error",
 		"sonarjs/non-existent-operator": "error",
+		"sonarjs/non-number-in-arithmetic-expression": "error",
+		"sonarjs/null-dereference": "error",
 		"sonarjs/object-alt-content": "error",
+		"sonarjs/operation-returning-nan": "error",
 		"sonarjs/post-message": "error",
+		"sonarjs/prefer-cypress-should": "error",
+		"sonarjs/prefer-default-last": "error",
 		"sonarjs/prefer-immediate-return": "error",
+		"sonarjs/prefer-native-axios-alternative": "error",
+		"sonarjs/prefer-native-jquery-alternative": "error",
+		"sonarjs/prefer-native-lodash-alternative": "error",
 		"sonarjs/prefer-object-literal": "error",
 		"sonarjs/prefer-promise-shorthand": "error",
 		"sonarjs/prefer-single-boolean-return": "error",
@@ -6625,15 +7301,30 @@
 		"sonarjs/public-static-readonly": "error",
 		"sonarjs/publicly-writable-directories": "error",
 		"sonarjs/redundant-type-aliases": "error",
+		"sonarjs/review-blockchain-mnemonic": "error",
 		"sonarjs/session-regeneration": "error",
+		"sonarjs/slow-regex": "error",
 		"sonarjs/sql-queries": "error",
+		"sonarjs/stable-tests": "error",
 		"sonarjs/stateful-regex": "error",
 		"sonarjs/strict-transport-security": "error",
 		"sonarjs/strings-comparison": "error",
+		"sonarjs/synchronous-exception-assertions": "error",
+		"sonarjs/synchronous-suite-callback": "error",
 		"sonarjs/table-header": "error",
+		"sonarjs/table-header-reference": "error",
+		"sonarjs/test-check-exception": "error",
+		"sonarjs/testing-library-prefer-query-by-disappearance": "error",
+		"sonarjs/testing-library-query-assertion": "error",
+		"sonarjs/unicode-aware-regex": "error",
+		"sonarjs/unused-import": "error",
 		"sonarjs/unused-named-groups": "error",
 		"sonarjs/unverified-certificate": "error",
 		"sonarjs/unverified-hostname": "error",
+		"sonarjs/updated-const-var": "error",
+		"sonarjs/values-not-convertible-to-numbers": "error",
+		"sonarjs/vitest-mock-at-module-scope": "error",
+		"sonarjs/void-use": "error",
 		"sonarjs/weak-ssl": "error",
 		"sonarjs/x-powered-by": "error",
 		"sonarjs/xml-parser-xxe": "error",
@@ -6753,6 +7444,12 @@
 				"ignore": []
 			}
 		],
+		"unicorn/consistent-assert": "error",
+		"unicorn/consistent-compound-words": [
+			"error",
+			{}
+		],
+		"unicorn/consistent-date-clone": "error",
 		"unicorn/consistent-empty-array-spread": "error",
 		"unicorn/consistent-existence-index-check": "error",
 		"unicorn/consistent-function-scoping": [
@@ -6761,6 +7458,11 @@
 				"checkArrowFunctions": true
 			}
 		],
+		"unicorn/consistent-json-file-read": [
+			"error",
+			"string"
+		],
+		"unicorn/consistent-template-literal-escape": "error",
 		"unicorn/custom-error-definition": "error",
 		"unicorn/dom-node-dataset": [
 			"error",
@@ -6772,6 +7474,20 @@
 		"unicorn/escape-case": [
 			"error",
 			"uppercase"
+		],
+		"unicorn/expiring-todo-comments": [
+			"error",
+			{
+				"terms": [
+					"todo",
+					"fixme",
+					"xxx"
+				],
+				"ignore": [],
+				"checkDates": false,
+				"checkDatesOnPullRequests": false,
+				"allowWarningComments": true
+			}
 		],
 		"unicorn/explicit-length-check": [
 			"error",
@@ -6789,22 +7505,44 @@
 				}
 			}
 		],
+		"unicorn/isolated-functions": [
+			"error",
+			{
+				"functions": [
+					"makeSynchronous"
+				],
+				"selectors": [],
+				"comments": [
+					"@isolated"
+				],
+				"overrideGlobals": {}
+			}
+		],
 		"unicorn/new-for-builtins": "error",
 		"unicorn/no-abusive-eslint-disable": "error",
+		"unicorn/no-accessor-recursion": "error",
 		"unicorn/no-anonymous-default-export": "error",
+		"unicorn/no-array-fill-with-reference-type": "error",
+		"unicorn/no-array-from-fill": "error",
 		"unicorn/no-array-method-this-argument": "error",
 		"unicorn/no-await-expression-member": "error",
 		"unicorn/no-await-in-promise-methods": "error",
+		"unicorn/no-blob-to-file": "error",
+		"unicorn/no-canvas-to-image": "error",
+		"unicorn/no-confusing-array-splice": "error",
 		"unicorn/no-console-spaces": "error",
 		"unicorn/no-document-cookie": "error",
+		"unicorn/no-duplicate-set-values": "error",
 		"unicorn/no-empty-file": [
 			"error",
 			{
 				"allowComments": false
 			}
 		],
+		"unicorn/no-exports-in-scripts": "error",
 		"unicorn/no-for-loop": "error",
 		"unicorn/no-hex-escape": "error",
+		"unicorn/no-incorrect-query-selector": "error",
 		"unicorn/no-instanceof-builtins": [
 			"error",
 			{
@@ -6815,9 +7553,12 @@
 			}
 		],
 		"unicorn/no-invalid-fetch-options": "error",
+		"unicorn/no-invalid-file-input-accept": "error",
 		"unicorn/no-invalid-remove-event-listener": "error",
+		"unicorn/no-late-current-target-access": "error",
 		"unicorn/no-lonely-if": "error",
 		"unicorn/no-magic-array-flat-depth": "error",
+		"unicorn/no-named-default": "error",
 		"unicorn/no-negated-condition": "error",
 		"unicorn/no-negation-in-equality-check": "error",
 		"unicorn/no-new-array": "error",
@@ -6840,15 +7581,19 @@
 				"checkGlobalVariables": false
 			}
 		],
+		"unicorn/no-unnecessary-array-flat-depth": "error",
 		"unicorn/no-unnecessary-await": "error",
+		"unicorn/no-unnecessary-nested-ternary": "error",
 		"unicorn/no-unnecessary-polyfills": [
 			"error",
 			{}
 		],
+		"unicorn/no-unnecessary-slice-end": "error",
 		"unicorn/no-unreadable-array-destructuring": "error",
 		"unicorn/no-unreadable-iife": "error",
 		"unicorn/no-unused-properties": "error",
 		"unicorn/no-useless-fallback-in-spread": "error",
+		"unicorn/no-useless-iterator-to-array": "error",
 		"unicorn/no-useless-length-check": "error",
 		"unicorn/no-useless-promise-resolve-reject": "error",
 		"unicorn/no-useless-spread": "error",
@@ -6908,7 +7653,10 @@
 				"checkAllIndexAccess": false
 			}
 		],
+		"unicorn/prefer-bigint-literals": "error",
 		"unicorn/prefer-blob-reading-methods": "error",
+		"unicorn/prefer-class-fields": "error",
+		"unicorn/prefer-classlist-toggle": "error",
 		"unicorn/prefer-code-point": "error",
 		"unicorn/prefer-date-now": "error",
 		"unicorn/prefer-default-parameters": "error",
@@ -6922,10 +7670,13 @@
 				"checkUsedVariables": false
 			}
 		],
+		"unicorn/prefer-get-or-insert-computed": "error",
 		"unicorn/prefer-global-this": "error",
 		"unicorn/prefer-includes": "error",
+		"unicorn/prefer-iterator-to-array-at-end": "error",
 		"unicorn/prefer-keyboard-event-key": "error",
 		"unicorn/prefer-logical-operator-over-ternary": "error",
+		"unicorn/prefer-math-abs": "error",
 		"unicorn/prefer-math-min-max": "error",
 		"unicorn/prefer-math-trunc": "error",
 		"unicorn/prefer-modern-dom-apis": "error",
@@ -6958,15 +7709,25 @@
 				"allowWithVariables": false
 			}
 		],
+		"unicorn/prefer-queue-microtask": [
+			"error",
+			{
+				"checkSetImmediate": false,
+				"checkSetTimeout": false
+			}
+		],
 		"unicorn/prefer-reflect-apply": "error",
 		"unicorn/prefer-regexp-test": "error",
 		"unicorn/prefer-set-size": "error",
+		"unicorn/prefer-simple-condition-first": "error",
 		"unicorn/prefer-single-call": [
 			"error",
 			{
 				"ignore": []
 			}
 		],
+		"unicorn/prefer-string-match-all": "error",
+		"unicorn/prefer-string-pad-start-end": "error",
 		"unicorn/prefer-string-raw": "error",
 		"unicorn/prefer-string-replace-all": "error",
 		"unicorn/prefer-string-slice": "error",
@@ -6996,11 +7757,23 @@
 			"never"
 		],
 		"unicorn/require-array-join-separator": "error",
+		"unicorn/require-module-attributes": "error",
+		"unicorn/require-module-specifiers": "error",
 		"unicorn/require-number-to-fixed-digits-argument": "error",
+		"unicorn/require-passive-events": "error",
+		"unicorn/require-post-message-target-origin": "error",
+		"unicorn/string-content": [
+			"error",
+			{
+				"patterns": {},
+				"selectors": []
+			}
+		],
 		"unicorn/switch-case-braces": [
 			"error",
 			"always"
 		],
+		"unicorn/switch-case-break-position": "error",
 		"unicorn/text-encoding-identifier-case": [
 			"error",
 			{
@@ -7174,6 +7947,13 @@
 		],
 		"@typescript-eslint/ban-tslint-comment": "error",
 		"@typescript-eslint/class-literal-property-style": "error",
+		"@typescript-eslint/class-methods-use-this": [
+			"error",
+			{
+				"ignoreClassesThatImplementAnInterface": true,
+				"ignoreOverrideMethods": true
+			}
+		],
 		"@typescript-eslint/consistent-generic-constructors": "error",
 		"@typescript-eslint/consistent-indexed-object-style": "error",
 		"@typescript-eslint/consistent-return": [
@@ -8321,6 +9101,11 @@
 		"simple-import-sort/imports": "error",
 		"sonarjs/anchor-precedence": "error",
 		"sonarjs/arguments-order": "error",
+		"sonarjs/arguments-usage": "error",
+		"sonarjs/array-callback-without-return": "error",
+		"sonarjs/assertions-in-test-cases": "error",
+		"sonarjs/async-test-assertions": "error",
+		"sonarjs/avoid-mutating-nested-properties-of-shallow-clones": "error",
 		"sonarjs/aws-apigateway-public-api": "error",
 		"sonarjs/aws-ec2-rds-dms-public": "error",
 		"sonarjs/aws-ec2-unencrypted-ebs-volume": "error",
@@ -8339,49 +9124,124 @@
 		"sonarjs/aws-sagemaker-unencrypted-notebook": "error",
 		"sonarjs/aws-sns-unencrypted-topics": "error",
 		"sonarjs/aws-sqs-unencrypted-queue": "error",
+		"sonarjs/bitwise-operators": "error",
+		"sonarjs/block-scoped-var": "error",
 		"sonarjs/bool-param-default": "error",
+		"sonarjs/call-argument-line": "error",
+		"sonarjs/chai-determinate-assertion": "error",
+		"sonarjs/class-name": [
+			"error",
+			{
+				"format": "^\\$?[A-Z][a-zA-Z0-9]*$"
+			}
+		],
+		"sonarjs/class-prototype": "error",
 		"sonarjs/cognitive-complexity": [
 			"warn",
 			25
 		],
 		"sonarjs/comma-or-logical-or-case": "error",
+		"sonarjs/comment-regex": [
+			"error",
+			{
+				"regularExpression": "",
+				"message": "The regular expression matches this comment.",
+				"flags": ""
+			}
+		],
 		"sonarjs/concise-regex": "error",
+		"sonarjs/constructor-for-side-effects": "error",
+		"sonarjs/content-length": [
+			"error",
+			{
+				"fileUploadSizeLimit": 8000000,
+				"standardSizeLimit": 2000000
+			}
+		],
 		"sonarjs/content-security-policy": "error",
 		"sonarjs/cookie-no-httponly": "error",
 		"sonarjs/cors": "error",
 		"sonarjs/csrf": "error",
 		"sonarjs/disabled-auto-escaping": "error",
 		"sonarjs/disabled-resource-integrity": "error",
+		"sonarjs/disabled-timeout": "error",
+		"sonarjs/dompurify-unsafe-config": "error",
+		"sonarjs/duplicates-in-character-class": "error",
+		"sonarjs/dynamically-constructed-templates": "error",
 		"sonarjs/elseif-without-else": "error",
 		"sonarjs/empty-string-repetition": "error",
 		"sonarjs/encryption-secure-mode": "error",
+		"sonarjs/existing-groups": "error",
 		"sonarjs/file-permissions": "error",
 		"sonarjs/file-uploads": "error",
+		"sonarjs/for-in": "error",
+		"sonarjs/for-loop-increment-sign": "error",
+		"sonarjs/function-inside-loop": "error",
 		"sonarjs/function-return-type": "error",
+		"sonarjs/future-reserved-words": "error",
+		"sonarjs/generator-without-yield": "error",
 		"sonarjs/hashing": "error",
+		"sonarjs/hooks-before-test-cases": "error",
+		"sonarjs/in-operator-type-error": "error",
+		"sonarjs/inconsistent-function-call": "error",
+		"sonarjs/index-of-compare-to-positive-number": "error",
 		"sonarjs/insecure-cookie": "error",
 		"sonarjs/insecure-jwt-token": "error",
+		"sonarjs/inverted-assertion-arguments": "error",
+		"sonarjs/jsx-no-leaked-render": "error",
+		"sonarjs/label-position": "error",
 		"sonarjs/link-with-target-blank": "error",
+		"sonarjs/links-identical-texts-different-targets": "error",
 		"sonarjs/max-switch-cases": [
 			"error",
 			30
 		],
+		"sonarjs/memoize-cache-key": "error",
 		"sonarjs/misplaced-loop-counter": "error",
+		"sonarjs/new-operator-misuse": [
+			"error",
+			{
+				"considerJSDoc": false
+			}
+		],
 		"sonarjs/no-all-duplicated-branches": "error",
 		"sonarjs/no-alphabetical-sort": "error",
 		"sonarjs/no-angular-bypass-sanitization": "error",
 		"sonarjs/no-array-delete": "error",
+		"sonarjs/no-associative-arrays": "error",
 		"sonarjs/no-async-constructor": "error",
+		"sonarjs/no-case-label-in-switch": "error",
 		"sonarjs/no-clear-text-protocols": "error",
+		"sonarjs/no-code-after-done": "error",
 		"sonarjs/no-collapsible-if": "error",
 		"sonarjs/no-collection-size-mischeck": "error",
+		"sonarjs/no-control-regex": "error",
 		"sonarjs/no-dead-store": "error",
+		"sonarjs/no-debounce-throttle-in-render": "error",
+		"sonarjs/no-debug-commands-in-ui-tests": "error",
+		"sonarjs/no-default-utility-imports": "error",
+		"sonarjs/no-delete-var": "error",
+		"sonarjs/no-duplicate-in-composite": "error",
+		"sonarjs/no-duplicate-parameterized-test-case": "error",
+		"sonarjs/no-duplicate-test-title": "error",
 		"sonarjs/no-duplicated-branches": "error",
 		"sonarjs/no-element-overwrite": "error",
 		"sonarjs/no-empty-after-reluctant": "error",
+		"sonarjs/no-empty-alternatives": "error",
+		"sonarjs/no-empty-character-class": "error",
 		"sonarjs/no-empty-collection": "error",
+		"sonarjs/no-empty-group": "error",
+		"sonarjs/no-empty-parameterized-test-dataset": "error",
+		"sonarjs/no-empty-test-title": "error",
 		"sonarjs/no-equals-in-for-termination": "error",
+		"sonarjs/no-exclusive-tests": "error",
 		"sonarjs/no-extra-arguments": "error",
+		"sonarjs/no-fallthrough": "error",
+		"sonarjs/no-for-in-iterable": "error",
+		"sonarjs/no-forced-browser-interaction": "error",
+		"sonarjs/no-function-declaration-in-block": "error",
+		"sonarjs/no-global-this": "error",
+		"sonarjs/no-globals-shadowing": "error",
 		"sonarjs/no-gratuitous-expressions": "error",
 		"sonarjs/no-hardcoded-ip": "error",
 		"sonarjs/no-hardcoded-passwords": [
@@ -8402,43 +9262,80 @@
 				"randomnessSensibility": 5
 			}
 		],
+		"sonarjs/no-hook-setter-in-body": "error",
 		"sonarjs/no-identical-conditions": "error",
 		"sonarjs/no-identical-expressions": "error",
 		"sonarjs/no-identical-functions": [
 			"error",
 			3
 		],
+		"sonarjs/no-ignored-exceptions": "error",
 		"sonarjs/no-ignored-return": "error",
+		"sonarjs/no-implicit-global": "error",
 		"sonarjs/no-in-misuse": "error",
+		"sonarjs/no-incompatible-assertion-types": "error",
+		"sonarjs/no-incomplete-assertions": "error",
+		"sonarjs/no-incorrect-string-concat": "error",
 		"sonarjs/no-internal-api-use": "error",
+		"sonarjs/no-interpolation-in-inline-snapshots": "error",
+		"sonarjs/no-invalid-regexp": "error",
 		"sonarjs/no-invariant-returns": "error",
 		"sonarjs/no-inverted-boolean-check": "error",
+		"sonarjs/no-labels": "error",
 		"sonarjs/no-literal-call": "error",
 		"sonarjs/no-mime-sniff": "error",
 		"sonarjs/no-misleading-array-reverse": "error",
+		"sonarjs/no-misleading-character-class": "error",
+		"sonarjs/no-mixed-completion-style": "error",
+		"sonarjs/no-mutate-reactive-state-in-updated-hook": "error",
+		"sonarjs/no-nested-incdec": "error",
 		"sonarjs/no-nested-switch": "error",
 		"sonarjs/no-nested-template-literals": "error",
 		"sonarjs/no-os-command-from-path": "error",
+		"sonarjs/no-parameter-reassignment": "error",
+		"sonarjs/no-primitive-wrappers": "error",
 		"sonarjs/no-redundant-assignments": "error",
 		"sonarjs/no-redundant-boolean": "error",
 		"sonarjs/no-redundant-jump": "error",
 		"sonarjs/no-referrer-policy": "error",
+		"sonarjs/no-regex-spaces": "error",
+		"sonarjs/no-return-type-any": "error",
+		"sonarjs/no-same-argument-assert": "error",
 		"sonarjs/no-same-line-conditional": "error",
+		"sonarjs/no-selector-parameter": "error",
+		"sonarjs/no-session-cookies-on-static-assets": "error",
 		"sonarjs/no-small-switch": "error",
 		"sonarjs/no-sonar-comments": "error",
+		"sonarjs/no-table-as-layout": "error",
 		"sonarjs/no-try-promise": "error",
 		"sonarjs/no-undefined-argument": "error",
+		"sonarjs/no-unenclosed-multiline-block": "error",
+		"sonarjs/no-uniq-key": "error",
+		"sonarjs/no-unthrown-error": "error",
 		"sonarjs/no-unused-collection": "error",
 		"sonarjs/no-use-of-empty-return-value": "error",
 		"sonarjs/no-useless-catch": "error",
+		"sonarjs/no-useless-increment": "error",
 		"sonarjs/no-useless-intersection": "error",
+		"sonarjs/no-useless-react-setstate": "error",
+		"sonarjs/no-variable-usage-before-declaration": "error",
+		"sonarjs/no-vue-class-component": "error",
+		"sonarjs/no-vue-mixins": "error",
 		"sonarjs/no-weak-cipher": "error",
 		"sonarjs/no-weak-keys": "error",
 		"sonarjs/no-wildcard-import": "error",
 		"sonarjs/non-existent-operator": "error",
+		"sonarjs/non-number-in-arithmetic-expression": "error",
+		"sonarjs/null-dereference": "error",
 		"sonarjs/object-alt-content": "error",
+		"sonarjs/operation-returning-nan": "error",
 		"sonarjs/post-message": "error",
+		"sonarjs/prefer-cypress-should": "error",
+		"sonarjs/prefer-default-last": "error",
 		"sonarjs/prefer-immediate-return": "error",
+		"sonarjs/prefer-native-axios-alternative": "error",
+		"sonarjs/prefer-native-jquery-alternative": "error",
+		"sonarjs/prefer-native-lodash-alternative": "error",
 		"sonarjs/prefer-object-literal": "error",
 		"sonarjs/prefer-promise-shorthand": "error",
 		"sonarjs/prefer-single-boolean-return": "error",
@@ -8448,15 +9345,30 @@
 		"sonarjs/public-static-readonly": "error",
 		"sonarjs/publicly-writable-directories": "error",
 		"sonarjs/redundant-type-aliases": "error",
+		"sonarjs/review-blockchain-mnemonic": "error",
 		"sonarjs/session-regeneration": "error",
+		"sonarjs/slow-regex": "error",
 		"sonarjs/sql-queries": "error",
+		"sonarjs/stable-tests": "error",
 		"sonarjs/stateful-regex": "error",
 		"sonarjs/strict-transport-security": "error",
 		"sonarjs/strings-comparison": "error",
+		"sonarjs/synchronous-exception-assertions": "error",
+		"sonarjs/synchronous-suite-callback": "error",
 		"sonarjs/table-header": "error",
+		"sonarjs/table-header-reference": "error",
+		"sonarjs/test-check-exception": "error",
+		"sonarjs/testing-library-prefer-query-by-disappearance": "error",
+		"sonarjs/testing-library-query-assertion": "error",
+		"sonarjs/unicode-aware-regex": "error",
+		"sonarjs/unused-import": "error",
 		"sonarjs/unused-named-groups": "error",
 		"sonarjs/unverified-certificate": "error",
 		"sonarjs/unverified-hostname": "error",
+		"sonarjs/updated-const-var": "error",
+		"sonarjs/values-not-convertible-to-numbers": "error",
+		"sonarjs/vitest-mock-at-module-scope": "error",
+		"sonarjs/void-use": "error",
 		"sonarjs/weak-ssl": "error",
 		"sonarjs/x-powered-by": "error",
 		"sonarjs/xml-parser-xxe": "error",
@@ -8576,6 +9488,12 @@
 				"ignore": []
 			}
 		],
+		"unicorn/consistent-assert": "error",
+		"unicorn/consistent-compound-words": [
+			"error",
+			{}
+		],
+		"unicorn/consistent-date-clone": "error",
 		"unicorn/consistent-empty-array-spread": "error",
 		"unicorn/consistent-existence-index-check": "error",
 		"unicorn/consistent-function-scoping": [
@@ -8584,6 +9502,11 @@
 				"checkArrowFunctions": true
 			}
 		],
+		"unicorn/consistent-json-file-read": [
+			"error",
+			"string"
+		],
+		"unicorn/consistent-template-literal-escape": "error",
 		"unicorn/custom-error-definition": "error",
 		"unicorn/dom-node-dataset": [
 			"error",
@@ -8595,6 +9518,20 @@
 		"unicorn/escape-case": [
 			"error",
 			"uppercase"
+		],
+		"unicorn/expiring-todo-comments": [
+			"error",
+			{
+				"terms": [
+					"todo",
+					"fixme",
+					"xxx"
+				],
+				"ignore": [],
+				"checkDates": false,
+				"checkDatesOnPullRequests": false,
+				"allowWarningComments": true
+			}
 		],
 		"unicorn/explicit-length-check": [
 			"error",
@@ -8612,22 +9549,44 @@
 				}
 			}
 		],
+		"unicorn/isolated-functions": [
+			"error",
+			{
+				"functions": [
+					"makeSynchronous"
+				],
+				"selectors": [],
+				"comments": [
+					"@isolated"
+				],
+				"overrideGlobals": {}
+			}
+		],
 		"unicorn/new-for-builtins": "error",
 		"unicorn/no-abusive-eslint-disable": "error",
+		"unicorn/no-accessor-recursion": "error",
 		"unicorn/no-anonymous-default-export": "error",
+		"unicorn/no-array-fill-with-reference-type": "error",
+		"unicorn/no-array-from-fill": "error",
 		"unicorn/no-array-method-this-argument": "error",
 		"unicorn/no-await-expression-member": "error",
 		"unicorn/no-await-in-promise-methods": "error",
+		"unicorn/no-blob-to-file": "error",
+		"unicorn/no-canvas-to-image": "error",
+		"unicorn/no-confusing-array-splice": "error",
 		"unicorn/no-console-spaces": "error",
 		"unicorn/no-document-cookie": "error",
+		"unicorn/no-duplicate-set-values": "error",
 		"unicorn/no-empty-file": [
 			"error",
 			{
 				"allowComments": false
 			}
 		],
+		"unicorn/no-exports-in-scripts": "error",
 		"unicorn/no-for-loop": "error",
 		"unicorn/no-hex-escape": "error",
+		"unicorn/no-incorrect-query-selector": "error",
 		"unicorn/no-instanceof-builtins": [
 			"error",
 			{
@@ -8638,9 +9597,12 @@
 			}
 		],
 		"unicorn/no-invalid-fetch-options": "error",
+		"unicorn/no-invalid-file-input-accept": "error",
 		"unicorn/no-invalid-remove-event-listener": "error",
+		"unicorn/no-late-current-target-access": "error",
 		"unicorn/no-lonely-if": "error",
 		"unicorn/no-magic-array-flat-depth": "error",
+		"unicorn/no-named-default": "error",
 		"unicorn/no-negated-condition": "error",
 		"unicorn/no-negation-in-equality-check": "error",
 		"unicorn/no-new-array": "error",
@@ -8663,15 +9625,19 @@
 				"checkGlobalVariables": false
 			}
 		],
+		"unicorn/no-unnecessary-array-flat-depth": "error",
 		"unicorn/no-unnecessary-await": "error",
+		"unicorn/no-unnecessary-nested-ternary": "error",
 		"unicorn/no-unnecessary-polyfills": [
 			"error",
 			{}
 		],
+		"unicorn/no-unnecessary-slice-end": "error",
 		"unicorn/no-unreadable-array-destructuring": "error",
 		"unicorn/no-unreadable-iife": "error",
 		"unicorn/no-unused-properties": "error",
 		"unicorn/no-useless-fallback-in-spread": "error",
+		"unicorn/no-useless-iterator-to-array": "error",
 		"unicorn/no-useless-length-check": "error",
 		"unicorn/no-useless-promise-resolve-reject": "error",
 		"unicorn/no-useless-spread": "error",
@@ -8731,7 +9697,10 @@
 				"checkAllIndexAccess": false
 			}
 		],
+		"unicorn/prefer-bigint-literals": "error",
 		"unicorn/prefer-blob-reading-methods": "error",
+		"unicorn/prefer-class-fields": "error",
+		"unicorn/prefer-classlist-toggle": "error",
 		"unicorn/prefer-code-point": "error",
 		"unicorn/prefer-date-now": "error",
 		"unicorn/prefer-default-parameters": "error",
@@ -8745,10 +9714,13 @@
 				"checkUsedVariables": false
 			}
 		],
+		"unicorn/prefer-get-or-insert-computed": "error",
 		"unicorn/prefer-global-this": "error",
 		"unicorn/prefer-includes": "error",
+		"unicorn/prefer-iterator-to-array-at-end": "error",
 		"unicorn/prefer-keyboard-event-key": "error",
 		"unicorn/prefer-logical-operator-over-ternary": "error",
+		"unicorn/prefer-math-abs": "error",
 		"unicorn/prefer-math-min-max": "error",
 		"unicorn/prefer-math-trunc": "error",
 		"unicorn/prefer-modern-dom-apis": "error",
@@ -8781,15 +9753,25 @@
 				"allowWithVariables": false
 			}
 		],
+		"unicorn/prefer-queue-microtask": [
+			"error",
+			{
+				"checkSetImmediate": false,
+				"checkSetTimeout": false
+			}
+		],
 		"unicorn/prefer-reflect-apply": "error",
 		"unicorn/prefer-regexp-test": "error",
 		"unicorn/prefer-set-size": "error",
+		"unicorn/prefer-simple-condition-first": "error",
 		"unicorn/prefer-single-call": [
 			"error",
 			{
 				"ignore": []
 			}
 		],
+		"unicorn/prefer-string-match-all": "error",
+		"unicorn/prefer-string-pad-start-end": "error",
 		"unicorn/prefer-string-raw": "error",
 		"unicorn/prefer-string-replace-all": "error",
 		"unicorn/prefer-string-slice": "error",
@@ -8819,11 +9801,23 @@
 			"never"
 		],
 		"unicorn/require-array-join-separator": "error",
+		"unicorn/require-module-attributes": "error",
+		"unicorn/require-module-specifiers": "error",
 		"unicorn/require-number-to-fixed-digits-argument": "error",
+		"unicorn/require-passive-events": "error",
+		"unicorn/require-post-message-target-origin": "error",
+		"unicorn/string-content": [
+			"error",
+			{
+				"patterns": {},
+				"selectors": []
+			}
+		],
 		"unicorn/switch-case-braces": [
 			"error",
 			"always"
 		],
+		"unicorn/switch-case-break-position": "error",
 		"unicorn/text-encoding-identifier-case": [
 			"error",
 			{
@@ -10097,6 +11091,11 @@
 		"simple-import-sort/imports": "error",
 		"sonarjs/anchor-precedence": "error",
 		"sonarjs/arguments-order": "error",
+		"sonarjs/arguments-usage": "error",
+		"sonarjs/array-callback-without-return": "error",
+		"sonarjs/assertions-in-test-cases": "error",
+		"sonarjs/async-test-assertions": "error",
+		"sonarjs/avoid-mutating-nested-properties-of-shallow-clones": "error",
 		"sonarjs/aws-apigateway-public-api": "error",
 		"sonarjs/aws-ec2-rds-dms-public": "error",
 		"sonarjs/aws-ec2-unencrypted-ebs-volume": "error",
@@ -10115,48 +11114,123 @@
 		"sonarjs/aws-sagemaker-unencrypted-notebook": "error",
 		"sonarjs/aws-sns-unencrypted-topics": "error",
 		"sonarjs/aws-sqs-unencrypted-queue": "error",
+		"sonarjs/bitwise-operators": "error",
+		"sonarjs/block-scoped-var": "error",
 		"sonarjs/bool-param-default": "error",
+		"sonarjs/call-argument-line": "error",
+		"sonarjs/chai-determinate-assertion": "error",
+		"sonarjs/class-name": [
+			"error",
+			{
+				"format": "^\\$?[A-Z][a-zA-Z0-9]*$"
+			}
+		],
+		"sonarjs/class-prototype": "error",
 		"sonarjs/cognitive-complexity": [
 			"warn",
 			25
 		],
 		"sonarjs/comma-or-logical-or-case": "error",
+		"sonarjs/comment-regex": [
+			"error",
+			{
+				"regularExpression": "",
+				"message": "The regular expression matches this comment.",
+				"flags": ""
+			}
+		],
 		"sonarjs/concise-regex": "error",
+		"sonarjs/constructor-for-side-effects": "error",
+		"sonarjs/content-length": [
+			"error",
+			{
+				"fileUploadSizeLimit": 8000000,
+				"standardSizeLimit": 2000000
+			}
+		],
 		"sonarjs/content-security-policy": "error",
 		"sonarjs/cookie-no-httponly": "error",
 		"sonarjs/cors": "error",
 		"sonarjs/csrf": "error",
 		"sonarjs/disabled-auto-escaping": "error",
 		"sonarjs/disabled-resource-integrity": "error",
+		"sonarjs/disabled-timeout": "error",
+		"sonarjs/dompurify-unsafe-config": "error",
+		"sonarjs/duplicates-in-character-class": "error",
+		"sonarjs/dynamically-constructed-templates": "error",
 		"sonarjs/elseif-without-else": "error",
 		"sonarjs/empty-string-repetition": "error",
 		"sonarjs/encryption-secure-mode": "error",
+		"sonarjs/existing-groups": "error",
 		"sonarjs/file-permissions": "error",
 		"sonarjs/file-uploads": "error",
+		"sonarjs/for-in": "error",
+		"sonarjs/for-loop-increment-sign": "error",
+		"sonarjs/function-inside-loop": "error",
 		"sonarjs/function-return-type": "error",
+		"sonarjs/future-reserved-words": "error",
+		"sonarjs/generator-without-yield": "error",
 		"sonarjs/hashing": "error",
+		"sonarjs/hooks-before-test-cases": "error",
+		"sonarjs/in-operator-type-error": "error",
+		"sonarjs/inconsistent-function-call": "error",
+		"sonarjs/index-of-compare-to-positive-number": "error",
 		"sonarjs/insecure-cookie": "error",
 		"sonarjs/insecure-jwt-token": "error",
+		"sonarjs/inverted-assertion-arguments": "error",
+		"sonarjs/jsx-no-leaked-render": "error",
+		"sonarjs/label-position": "error",
 		"sonarjs/link-with-target-blank": "error",
+		"sonarjs/links-identical-texts-different-targets": "error",
 		"sonarjs/max-switch-cases": [
 			"error",
 			30
 		],
+		"sonarjs/memoize-cache-key": "error",
 		"sonarjs/misplaced-loop-counter": "error",
+		"sonarjs/new-operator-misuse": [
+			"error",
+			{
+				"considerJSDoc": false
+			}
+		],
 		"sonarjs/no-all-duplicated-branches": "error",
 		"sonarjs/no-alphabetical-sort": "error",
 		"sonarjs/no-angular-bypass-sanitization": "error",
 		"sonarjs/no-array-delete": "error",
+		"sonarjs/no-associative-arrays": "error",
 		"sonarjs/no-async-constructor": "error",
+		"sonarjs/no-case-label-in-switch": "error",
+		"sonarjs/no-code-after-done": "error",
 		"sonarjs/no-collapsible-if": "error",
 		"sonarjs/no-collection-size-mischeck": "error",
+		"sonarjs/no-control-regex": "error",
 		"sonarjs/no-dead-store": "error",
+		"sonarjs/no-debounce-throttle-in-render": "error",
+		"sonarjs/no-debug-commands-in-ui-tests": "error",
+		"sonarjs/no-default-utility-imports": "error",
+		"sonarjs/no-delete-var": "error",
+		"sonarjs/no-duplicate-in-composite": "error",
+		"sonarjs/no-duplicate-parameterized-test-case": "error",
+		"sonarjs/no-duplicate-test-title": "error",
 		"sonarjs/no-duplicated-branches": "error",
 		"sonarjs/no-element-overwrite": "error",
 		"sonarjs/no-empty-after-reluctant": "error",
+		"sonarjs/no-empty-alternatives": "error",
+		"sonarjs/no-empty-character-class": "error",
 		"sonarjs/no-empty-collection": "error",
+		"sonarjs/no-empty-group": "error",
+		"sonarjs/no-empty-parameterized-test-dataset": "error",
+		"sonarjs/no-empty-test-title": "error",
 		"sonarjs/no-equals-in-for-termination": "error",
+		"sonarjs/no-exclusive-tests": "error",
 		"sonarjs/no-extra-arguments": "error",
+		"sonarjs/no-fallthrough": "error",
+		"sonarjs/no-for-in-iterable": "error",
+		"sonarjs/no-forced-browser-interaction": "error",
+		"sonarjs/no-function-declaration-in-block": "error",
+		"sonarjs/no-global-this": "error",
+		"sonarjs/no-globals-shadowing": "error",
 		"sonarjs/no-gratuitous-expressions": "error",
 		"sonarjs/no-hardcoded-ip": "error",
 		"sonarjs/no-hardcoded-passwords": [
@@ -10177,43 +11251,80 @@
 				"randomnessSensibility": 5
 			}
 		],
+		"sonarjs/no-hook-setter-in-body": "error",
 		"sonarjs/no-identical-conditions": "error",
 		"sonarjs/no-identical-expressions": "error",
 		"sonarjs/no-identical-functions": [
 			"error",
 			3
 		],
+		"sonarjs/no-ignored-exceptions": "error",
 		"sonarjs/no-ignored-return": "error",
+		"sonarjs/no-implicit-global": "error",
 		"sonarjs/no-in-misuse": "error",
+		"sonarjs/no-incompatible-assertion-types": "error",
+		"sonarjs/no-incomplete-assertions": "error",
+		"sonarjs/no-incorrect-string-concat": "error",
 		"sonarjs/no-internal-api-use": "error",
+		"sonarjs/no-interpolation-in-inline-snapshots": "error",
+		"sonarjs/no-invalid-regexp": "error",
 		"sonarjs/no-invariant-returns": "error",
 		"sonarjs/no-inverted-boolean-check": "error",
+		"sonarjs/no-labels": "error",
 		"sonarjs/no-literal-call": "error",
 		"sonarjs/no-mime-sniff": "error",
 		"sonarjs/no-misleading-array-reverse": "error",
+		"sonarjs/no-misleading-character-class": "error",
+		"sonarjs/no-mixed-completion-style": "error",
+		"sonarjs/no-mutate-reactive-state-in-updated-hook": "error",
+		"sonarjs/no-nested-incdec": "error",
 		"sonarjs/no-nested-switch": "error",
 		"sonarjs/no-nested-template-literals": "error",
 		"sonarjs/no-os-command-from-path": "error",
+		"sonarjs/no-parameter-reassignment": "error",
+		"sonarjs/no-primitive-wrappers": "error",
 		"sonarjs/no-redundant-assignments": "error",
 		"sonarjs/no-redundant-boolean": "error",
 		"sonarjs/no-redundant-jump": "error",
 		"sonarjs/no-referrer-policy": "error",
+		"sonarjs/no-regex-spaces": "error",
+		"sonarjs/no-return-type-any": "error",
+		"sonarjs/no-same-argument-assert": "error",
 		"sonarjs/no-same-line-conditional": "error",
+		"sonarjs/no-selector-parameter": "error",
+		"sonarjs/no-session-cookies-on-static-assets": "error",
 		"sonarjs/no-small-switch": "error",
 		"sonarjs/no-sonar-comments": "error",
+		"sonarjs/no-table-as-layout": "error",
 		"sonarjs/no-try-promise": "error",
 		"sonarjs/no-undefined-argument": "error",
+		"sonarjs/no-unenclosed-multiline-block": "error",
+		"sonarjs/no-uniq-key": "error",
+		"sonarjs/no-unthrown-error": "error",
 		"sonarjs/no-unused-collection": "error",
 		"sonarjs/no-use-of-empty-return-value": "error",
 		"sonarjs/no-useless-catch": "error",
+		"sonarjs/no-useless-increment": "error",
 		"sonarjs/no-useless-intersection": "error",
+		"sonarjs/no-useless-react-setstate": "error",
+		"sonarjs/no-variable-usage-before-declaration": "error",
+		"sonarjs/no-vue-class-component": "error",
+		"sonarjs/no-vue-mixins": "error",
 		"sonarjs/no-weak-cipher": "error",
 		"sonarjs/no-weak-keys": "error",
 		"sonarjs/no-wildcard-import": "error",
 		"sonarjs/non-existent-operator": "error",
+		"sonarjs/non-number-in-arithmetic-expression": "error",
+		"sonarjs/null-dereference": "error",
 		"sonarjs/object-alt-content": "error",
+		"sonarjs/operation-returning-nan": "error",
 		"sonarjs/post-message": "error",
+		"sonarjs/prefer-cypress-should": "error",
+		"sonarjs/prefer-default-last": "error",
 		"sonarjs/prefer-immediate-return": "error",
+		"sonarjs/prefer-native-axios-alternative": "error",
+		"sonarjs/prefer-native-jquery-alternative": "error",
+		"sonarjs/prefer-native-lodash-alternative": "error",
 		"sonarjs/prefer-object-literal": "error",
 		"sonarjs/prefer-promise-shorthand": "error",
 		"sonarjs/prefer-single-boolean-return": "error",
@@ -10223,15 +11334,30 @@
 		"sonarjs/public-static-readonly": "error",
 		"sonarjs/publicly-writable-directories": "error",
 		"sonarjs/redundant-type-aliases": "error",
+		"sonarjs/review-blockchain-mnemonic": "error",
 		"sonarjs/session-regeneration": "error",
+		"sonarjs/slow-regex": "error",
 		"sonarjs/sql-queries": "error",
+		"sonarjs/stable-tests": "error",
 		"sonarjs/stateful-regex": "error",
 		"sonarjs/strict-transport-security": "error",
 		"sonarjs/strings-comparison": "error",
+		"sonarjs/synchronous-exception-assertions": "error",
+		"sonarjs/synchronous-suite-callback": "error",
 		"sonarjs/table-header": "error",
+		"sonarjs/table-header-reference": "error",
+		"sonarjs/test-check-exception": "error",
+		"sonarjs/testing-library-prefer-query-by-disappearance": "error",
+		"sonarjs/testing-library-query-assertion": "error",
+		"sonarjs/unicode-aware-regex": "error",
+		"sonarjs/unused-import": "error",
 		"sonarjs/unused-named-groups": "error",
 		"sonarjs/unverified-certificate": "error",
 		"sonarjs/unverified-hostname": "error",
+		"sonarjs/updated-const-var": "error",
+		"sonarjs/values-not-convertible-to-numbers": "error",
+		"sonarjs/vitest-mock-at-module-scope": "error",
+		"sonarjs/void-use": "error",
 		"sonarjs/weak-ssl": "error",
 		"sonarjs/x-powered-by": "error",
 		"sonarjs/xml-parser-xxe": "error",
@@ -10351,6 +11477,12 @@
 				"ignore": []
 			}
 		],
+		"unicorn/consistent-assert": "error",
+		"unicorn/consistent-compound-words": [
+			"error",
+			{}
+		],
+		"unicorn/consistent-date-clone": "error",
 		"unicorn/consistent-empty-array-spread": "error",
 		"unicorn/consistent-existence-index-check": "error",
 		"unicorn/consistent-function-scoping": [
@@ -10359,6 +11491,11 @@
 				"checkArrowFunctions": true
 			}
 		],
+		"unicorn/consistent-json-file-read": [
+			"error",
+			"string"
+		],
+		"unicorn/consistent-template-literal-escape": "error",
 		"unicorn/custom-error-definition": "error",
 		"unicorn/dom-node-dataset": [
 			"error",
@@ -10370,6 +11507,20 @@
 		"unicorn/escape-case": [
 			"error",
 			"uppercase"
+		],
+		"unicorn/expiring-todo-comments": [
+			"error",
+			{
+				"terms": [
+					"todo",
+					"fixme",
+					"xxx"
+				],
+				"ignore": [],
+				"checkDates": false,
+				"checkDatesOnPullRequests": false,
+				"allowWarningComments": true
+			}
 		],
 		"unicorn/explicit-length-check": [
 			"error",
@@ -10387,22 +11538,44 @@
 				}
 			}
 		],
+		"unicorn/isolated-functions": [
+			"error",
+			{
+				"functions": [
+					"makeSynchronous"
+				],
+				"selectors": [],
+				"comments": [
+					"@isolated"
+				],
+				"overrideGlobals": {}
+			}
+		],
 		"unicorn/new-for-builtins": "error",
 		"unicorn/no-abusive-eslint-disable": "error",
+		"unicorn/no-accessor-recursion": "error",
 		"unicorn/no-anonymous-default-export": "error",
+		"unicorn/no-array-fill-with-reference-type": "error",
+		"unicorn/no-array-from-fill": "error",
 		"unicorn/no-array-method-this-argument": "error",
 		"unicorn/no-await-expression-member": "error",
 		"unicorn/no-await-in-promise-methods": "error",
+		"unicorn/no-blob-to-file": "error",
+		"unicorn/no-canvas-to-image": "error",
+		"unicorn/no-confusing-array-splice": "error",
 		"unicorn/no-console-spaces": "error",
 		"unicorn/no-document-cookie": "error",
+		"unicorn/no-duplicate-set-values": "error",
 		"unicorn/no-empty-file": [
 			"error",
 			{
 				"allowComments": false
 			}
 		],
+		"unicorn/no-exports-in-scripts": "error",
 		"unicorn/no-for-loop": "error",
 		"unicorn/no-hex-escape": "error",
+		"unicorn/no-incorrect-query-selector": "error",
 		"unicorn/no-instanceof-builtins": [
 			"error",
 			{
@@ -10413,9 +11586,12 @@
 			}
 		],
 		"unicorn/no-invalid-fetch-options": "error",
+		"unicorn/no-invalid-file-input-accept": "error",
 		"unicorn/no-invalid-remove-event-listener": "error",
+		"unicorn/no-late-current-target-access": "error",
 		"unicorn/no-lonely-if": "error",
 		"unicorn/no-magic-array-flat-depth": "error",
+		"unicorn/no-named-default": "error",
 		"unicorn/no-negated-condition": "error",
 		"unicorn/no-negation-in-equality-check": "error",
 		"unicorn/no-new-array": "error",
@@ -10438,15 +11614,19 @@
 				"checkGlobalVariables": false
 			}
 		],
+		"unicorn/no-unnecessary-array-flat-depth": "error",
 		"unicorn/no-unnecessary-await": "error",
+		"unicorn/no-unnecessary-nested-ternary": "error",
 		"unicorn/no-unnecessary-polyfills": [
 			"error",
 			{}
 		],
+		"unicorn/no-unnecessary-slice-end": "error",
 		"unicorn/no-unreadable-array-destructuring": "error",
 		"unicorn/no-unreadable-iife": "error",
 		"unicorn/no-unused-properties": "error",
 		"unicorn/no-useless-fallback-in-spread": "error",
+		"unicorn/no-useless-iterator-to-array": "error",
 		"unicorn/no-useless-length-check": "error",
 		"unicorn/no-useless-promise-resolve-reject": "error",
 		"unicorn/no-useless-spread": "error",
@@ -10506,7 +11686,10 @@
 				"checkAllIndexAccess": false
 			}
 		],
+		"unicorn/prefer-bigint-literals": "error",
 		"unicorn/prefer-blob-reading-methods": "error",
+		"unicorn/prefer-class-fields": "error",
+		"unicorn/prefer-classlist-toggle": "error",
 		"unicorn/prefer-code-point": "error",
 		"unicorn/prefer-date-now": "error",
 		"unicorn/prefer-default-parameters": "error",
@@ -10520,10 +11703,13 @@
 				"checkUsedVariables": false
 			}
 		],
+		"unicorn/prefer-get-or-insert-computed": "error",
 		"unicorn/prefer-global-this": "error",
 		"unicorn/prefer-includes": "error",
+		"unicorn/prefer-iterator-to-array-at-end": "error",
 		"unicorn/prefer-keyboard-event-key": "error",
 		"unicorn/prefer-logical-operator-over-ternary": "error",
+		"unicorn/prefer-math-abs": "error",
 		"unicorn/prefer-math-min-max": "error",
 		"unicorn/prefer-math-trunc": "error",
 		"unicorn/prefer-modern-dom-apis": "error",
@@ -10556,15 +11742,25 @@
 				"allowWithVariables": false
 			}
 		],
+		"unicorn/prefer-queue-microtask": [
+			"error",
+			{
+				"checkSetImmediate": false,
+				"checkSetTimeout": false
+			}
+		],
 		"unicorn/prefer-reflect-apply": "error",
 		"unicorn/prefer-regexp-test": "error",
 		"unicorn/prefer-set-size": "error",
+		"unicorn/prefer-simple-condition-first": "error",
 		"unicorn/prefer-single-call": [
 			"error",
 			{
 				"ignore": []
 			}
 		],
+		"unicorn/prefer-string-match-all": "error",
+		"unicorn/prefer-string-pad-start-end": "error",
 		"unicorn/prefer-string-raw": "error",
 		"unicorn/prefer-string-replace-all": "error",
 		"unicorn/prefer-string-slice": "error",
@@ -10594,11 +11790,23 @@
 			"never"
 		],
 		"unicorn/require-array-join-separator": "error",
+		"unicorn/require-module-attributes": "error",
+		"unicorn/require-module-specifiers": "error",
 		"unicorn/require-number-to-fixed-digits-argument": "error",
+		"unicorn/require-passive-events": "error",
+		"unicorn/require-post-message-target-origin": "error",
+		"unicorn/string-content": [
+			"error",
+			{
+				"patterns": {},
+				"selectors": []
+			}
+		],
 		"unicorn/switch-case-braces": [
 			"error",
 			"always"
 		],
+		"unicorn/switch-case-break-position": "error",
 		"unicorn/text-encoding-identifier-case": [
 			"error",
 			{
@@ -10630,11 +11838,21 @@
 				"requireStringLiterals": true
 			}
 		],
+		"vitest/consistent-each-for": [
+			"error",
+			{}
+		],
 		"vitest/consistent-test-it": [
 			"error",
 			{
 				"fn": "it",
 				"withinDescribe": "it"
+			}
+		],
+		"vitest/consistent-vitest-vi": [
+			"error",
+			{
+				"fn": "vi"
 			}
 		],
 		"vitest/expect-expect": [
@@ -10647,6 +11865,14 @@
 				"additionalTestBlockFunctions": []
 			}
 		],
+		"vitest/hoisted-apis-on-top": "error",
+		"vitest/max-nested-describe": [
+			"error",
+			{
+				"max": 5
+			}
+		],
+		"vitest/no-alias-methods": "error",
 		"vitest/no-commented-out-tests": "error",
 		"vitest/no-conditional-expect": [
 			"error",
@@ -10664,16 +11890,38 @@
 		"vitest/no-identical-title": "error",
 		"vitest/no-import-node-test": "error",
 		"vitest/no-interpolation-in-snapshots": "error",
+		"vitest/no-large-snapshots": [
+			"error",
+			{}
+		],
 		"vitest/no-mocks-import": "error",
+		"vitest/no-restricted-matchers": [
+			"error",
+			{}
+		],
+		"vitest/no-restricted-vi-methods": [
+			"error",
+			{}
+		],
 		"vitest/no-standalone-expect": [
 			"error",
 			{
 				"additionalTestBlockFunctions": []
 			}
 		],
+		"vitest/no-test-prefixes": "error",
+		"vitest/no-test-return-statement": "error",
 		"vitest/no-unneeded-async-expect-function": "error",
 		"vitest/prefer-called-exactly-once-with": "error",
+		"vitest/prefer-snapshot-hint": [
+			"error",
+			"multi"
+		],
 		"vitest/prefer-to-be": "error",
+		"vitest/prefer-to-be-object": "error",
+		"vitest/prefer-to-contain": "error",
+		"vitest/prefer-todo": "error",
+		"vitest/require-awaited-expect-poll": "error",
 		"vitest/require-local-test-context-for-concurrent-snapshots": "error",
 		"vitest/unbound-method": [
 			"error",
@@ -10703,6 +11951,7 @@
 				"disallowedWords": []
 			}
 		],
+		"vitest/warn-todo": "error",
 		"yoda": [
 			"error",
 			"never",

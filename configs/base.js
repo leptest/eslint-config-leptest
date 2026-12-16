@@ -131,6 +131,9 @@ const coreRules = {
 	'no-useless-computed-key': 'error',
 	'no-useless-rename': 'error',
 	'no-var': 'error',
+	// Restored in phase 5 (0 hits): ESM and TS are strict already; it reports a redundant
+	// 'use strict' there and a missing one in CommonJS.
+	strict: 'error',
 	'object-shorthand': ['error', 'properties'],
 	'prefer-arrow-callback': ['error', { allowNamedFunctions: false, allowUnboundThis: true }],
 	'prefer-const': ['error', { destructuring: 'any', ignoreReadBeforeAssign: true }],
