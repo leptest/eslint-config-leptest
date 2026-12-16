@@ -1,0 +1,8 @@
+{
+	"name": "leptest-fixtures",
+	"private": true,
+	"type": "module",
+	"dependencies": {
+		"react": "*"
+	}
+}

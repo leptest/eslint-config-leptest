@@ -1,5 +1,3 @@
-#!/usr/bin/env node
-
 /**
  * Prints the fully resolved ESLint configuration.
  *
@@ -19,8 +17,9 @@
  * in the project root (the file does not need to exist).
  */
 
-const { ESLint } = require('eslint');
-const path = require('path');
+import path from 'node:path';
+
+import { ESLint } from 'eslint';
 
 const args = process.argv.slice(2);
 const flags = ['--json', '--normalize'];
@@ -46,7 +45,9 @@ function normalizeRules(rules) {
 	for (const key of keys) {
 		const normalized = normalizeSeverity(rules[key]);
 		const sev = Array.isArray(normalized) ? normalized[0] : normalized;
-		if (sev === 'off') continue;
+		if (sev === 'off') {
+			continue;
+		}
 		sorted[key] = normalized;
 	}
 	return sorted;
