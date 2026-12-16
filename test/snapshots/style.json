@@ -4653,6 +4653,7 @@
 			"error",
 			"in-try-catch"
 		],
+		"@typescript-eslint/strict-boolean-expressions": "error",
 		"@typescript-eslint/triple-slash-reference": "error",
 		"@typescript-eslint/unbound-method": "error",
 		"@typescript-eslint/unified-signatures": "error",
@@ -6088,6 +6089,7 @@
 			"error",
 			"in-try-catch"
 		],
+		"@typescript-eslint/strict-boolean-expressions": "error",
 		"@typescript-eslint/triple-slash-reference": "error",
 		"@typescript-eslint/unbound-method": "error",
 		"@typescript-eslint/unified-signatures": "error",
@@ -7630,6 +7632,7 @@
 			"error",
 			"in-try-catch"
 		],
+		"@typescript-eslint/strict-boolean-expressions": "error",
 		"@typescript-eslint/triple-slash-reference": "error",
 		"@typescript-eslint/unbound-method": "error",
 		"@typescript-eslint/unified-signatures": "error",

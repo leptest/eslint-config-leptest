@@ -252,6 +252,7 @@
 			"error",
 			1
 		],
+		"n/no-process-env": "error",
 		"new-cap": [
 			"error",
 			{
@@ -1057,6 +1058,7 @@
 			"error",
 			1
 		],
+		"n/no-process-env": "error",
 		"new-cap": [
 			"error",
 			{
@@ -2161,6 +2163,7 @@
 			"error",
 			1
 		],
+		"n/no-process-env": "error",
 		"new-cap": [
 			"error",
 			{
@@ -3011,6 +3014,7 @@
 			"error",
 			"in-try-catch"
 		],
+		"@typescript-eslint/strict-boolean-expressions": "error",
 		"@typescript-eslint/triple-slash-reference": "error",
 		"@typescript-eslint/unbound-method": "error",
 		"@typescript-eslint/unified-signatures": "error",
@@ -3134,6 +3138,7 @@
 			"error",
 			1
 		],
+		"n/no-process-env": "error",
 		"new-cap": [
 			"error",
 			{
@@ -3956,6 +3961,7 @@
 			"error",
 			"in-try-catch"
 		],
+		"@typescript-eslint/strict-boolean-expressions": "error",
 		"@typescript-eslint/triple-slash-reference": "error",
 		"@typescript-eslint/unbound-method": "error",
 		"@typescript-eslint/unified-signatures": "error",
@@ -4285,6 +4291,7 @@
 			"error",
 			1
 		],
+		"n/no-process-env": "error",
 		"new-cap": [
 			"error",
 			{
@@ -5088,6 +5095,7 @@
 			"error",
 			"in-try-catch"
 		],
+		"@typescript-eslint/strict-boolean-expressions": "error",
 		"@typescript-eslint/triple-slash-reference": "error",
 		"@typescript-eslint/unbound-method": "error",
 		"@typescript-eslint/unified-signatures": "error",

@@ -8,7 +8,7 @@ import n from 'eslint-plugin-n';
 import security from 'eslint-plugin-security';
 import globals from 'globals';
 
-import { ALL_FILES, TS_FILES, name, asErrors } from './files.js';
+import { ALL_FILES, ENV_FILES, TS_FILES, name, asErrors } from './files.js';
 
 export const node = name('node', asErrors([
 	// n's rules and plugin only. Its flat/recommended also sets languageOptions from the
@@ -58,6 +58,18 @@ export const node = name('node', asErrors([
 			// base's regexp/no-super-linear-backtracking (and strict's no-super-linear-move)
 			// analyse the regex itself and catch the real ReDoS cases.
 			'security/detect-unsafe-regex': 'off',
+		},
+	},
+	{
+		// Server code reads settings through its config module and never blocks the event
+		// loop on fs or child_process. An `ignores` list rather than an override object, so
+		// `scope(node, globs)` keeps the exemptions (scope replaces `files`, not `ignores`).
+		files: ALL_FILES,
+		ignores: ENV_FILES,
+		rules: {
+			'n/no-process-env': 'error',
+			// Sync calls at module load (reading a file once at startup) are fine.
+			'n/no-sync': ['error', { allowAtRootLevel: true }],
 		},
 	},
 	{

@@ -26,6 +26,21 @@ export const DEV_FILES = [
 	'**/{scripts,tools,bench,benchmarks,examples,e2e,fixtures}/**',
 ];
 
+/**
+ * A package's config module: the one place that reads `process.env`
+ * (n/no-process-env), validates it and exports typed settings.
+ */
+export const CONFIG_FILES = [
+	'**/{config,env}.{js,mjs,cjs,ts,mts,cts}',
+	'**/{config,env}/**/*.{js,mjs,cjs,ts,mts,cts}',
+];
+
+/**
+ * Files where reading `process.env` and the sync fs/child_process APIs are fine: tests,
+ * tool configs, scripts, and the config modules themselves.
+ */
+export const ENV_FILES = [...DEV_FILES, ...CONFIG_FILES];
+
 const isGlobalIgnore = (config) => Object.keys(config).every((key) => key === 'ignores' || key === 'name');
 
 /**

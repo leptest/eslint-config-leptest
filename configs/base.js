@@ -269,6 +269,9 @@ export const base = name('base', asErrors([
 		},
 		rules: {
 			...tsTypedRules,
+			// No truthiness shortcuts on nullable strings and numbers, where '' and 0 read as
+			// "missing". Nullable objects stay allowed (`if (user)`).
+			'@typescript-eslint/strict-boolean-expressions': 'error',
 			// TypeScript resolves imports and checks named exports itself.
 			'import-x/default': 'off',
 			'import-x/named': 'off',

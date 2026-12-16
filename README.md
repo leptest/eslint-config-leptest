@@ -42,8 +42,8 @@ a preset only reaches the files it was written for. Narrow one further with
 |---|---|---|
 | `base` | @eslint/js recommended, typescript-eslint strictTypeChecked + stylisticTypeChecked (type-aware on TS via projectService), import-x, promise, regexp, eslint-comments, and the airbnb/standard rules leptest has always had | all JS/TS |
 | `react` | @eslint-react strict (strict-type-checked on .tsx), react-hooks 7 (React Compiler rules), jsx-a11y, compat, browser globals | .jsx/.tsx |
-| `next` | @next/eslint-plugin-next core-web-vitals | all JS/TS |
-| `node` | eslint-plugin-n, eslint-plugin-security, Node globals. Opt-in only | all JS/TS |
+| `next` | @next/eslint-plugin-next core-web-vitals, and `n/no-process-env` outside the config module | all JS/TS |
+| `node` | eslint-plugin-n, eslint-plugin-security, Node globals, and `n/no-process-env` + `n/no-sync` outside the config module. Opt-in only | all JS/TS |
 | `test` | @vitest/eslint-plugin and test relaxations | test files |
 | `strict` | the maximum tier, ported from eslint-config-hardcore 49: sonarjs, unicorn, perfectionist, functional (the low-friction rules), simple-import-sort, unused-imports, @html-eslint, Microsoft SDL, no-unsanitized, secure-coding and more. Opt-in | all JS/TS |
 | `strictNode` | the strict tier's Node rules: more eslint-plugin-n, and node-security's crypto, command and stream rules. Use after `node` and `strict` | all JS/TS |
@@ -53,6 +53,15 @@ a preset only reaches the files it was written for. Narrow one further with
 Order: `base`, then `react`/`next`/`node`, then `test`, `strict` (+ `strictNode`), then `style` **or**
 `prettier` last. Every rule is an error; leptest does not use warnings (the strict tier's
 size and complexity limits are the one exception).
+
+### The config module
+
+`node` and `next` read settings in one place. `n/no-process-env` reports `process.env` everywhere
+except `leptest.files.ENV_FILES`: the config module (`config.*`, `env.*`, or anything under a
+`config/` or `env/` folder), tests, tool configs and scripts. That module validates the
+environment once (with Zod, say) and exports typed settings. `node` also reports the sync
+fs/child_process APIs (`n/no-sync`) outside those files, except at module top level. Both
+exemptions are `ignores` lists, so they survive `scope`.
 
 ## The strict tier
 

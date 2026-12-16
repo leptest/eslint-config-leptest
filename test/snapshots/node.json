@@ -243,7 +243,15 @@
 		"n/no-missing-require": "error",
 		"n/no-new-require": "error",
 		"n/no-path-concat": "error",
+		"n/no-process-env": "error",
 		"n/no-process-exit": "error",
+		"n/no-sync": [
+			"error",
+			{
+				"allowAtRootLevel": true,
+				"ignores": []
+			}
+		],
 		"n/no-unsupported-features/es-builtins": "error",
 		"n/no-unsupported-features/es-syntax": [
 			"error",
@@ -1063,7 +1071,15 @@
 		"n/no-missing-require": "error",
 		"n/no-new-require": "error",
 		"n/no-path-concat": "error",
+		"n/no-process-env": "error",
 		"n/no-process-exit": "error",
+		"n/no-sync": [
+			"error",
+			{
+				"allowAtRootLevel": true,
+				"ignores": []
+			}
+		],
 		"n/no-unsupported-features/es-builtins": "error",
 		"n/no-unsupported-features/es-syntax": [
 			"error",
@@ -1884,7 +1900,15 @@
 		"n/no-missing-require": "error",
 		"n/no-new-require": "error",
 		"n/no-path-concat": "error",
+		"n/no-process-env": "error",
 		"n/no-process-exit": "error",
+		"n/no-sync": [
+			"error",
+			{
+				"allowAtRootLevel": true,
+				"ignores": []
+			}
+		],
 		"n/no-unsupported-features/es-builtins": "error",
 		"n/no-unsupported-features/es-syntax": [
 			"error",
@@ -2661,6 +2685,7 @@
 			"error",
 			"in-try-catch"
 		],
+		"@typescript-eslint/strict-boolean-expressions": "error",
 		"@typescript-eslint/triple-slash-reference": "error",
 		"@typescript-eslint/unbound-method": "error",
 		"@typescript-eslint/unified-signatures": "error",
@@ -2795,7 +2820,15 @@
 		"n/no-exports-assign": "error",
 		"n/no-new-require": "error",
 		"n/no-path-concat": "error",
+		"n/no-process-env": "error",
 		"n/no-process-exit": "error",
+		"n/no-sync": [
+			"error",
+			{
+				"allowAtRootLevel": true,
+				"ignores": []
+			}
+		],
 		"n/no-unsupported-features/es-builtins": "error",
 		"n/no-unsupported-features/es-syntax": [
 			"error",
@@ -3525,6 +3558,7 @@
 			"error",
 			"in-try-catch"
 		],
+		"@typescript-eslint/strict-boolean-expressions": "error",
 		"@typescript-eslint/triple-slash-reference": "error",
 		"@typescript-eslint/unbound-method": "error",
 		"@typescript-eslint/unified-signatures": "error",
@@ -3659,7 +3693,15 @@
 		"n/no-exports-assign": "error",
 		"n/no-new-require": "error",
 		"n/no-path-concat": "error",
+		"n/no-process-env": "error",
 		"n/no-process-exit": "error",
+		"n/no-sync": [
+			"error",
+			{
+				"allowAtRootLevel": true,
+				"ignores": []
+			}
+		],
 		"n/no-unsupported-features/es-builtins": "error",
 		"n/no-unsupported-features/es-syntax": [
 			"error",
@@ -4389,6 +4431,7 @@
 			"error",
 			"in-try-catch"
 		],
+		"@typescript-eslint/strict-boolean-expressions": "error",
 		"@typescript-eslint/triple-slash-reference": "error",
 		"@typescript-eslint/unbound-method": "error",
 		"@typescript-eslint/unified-signatures": "error",
