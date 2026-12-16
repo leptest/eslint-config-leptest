@@ -18,11 +18,15 @@
 
 name: Snyk Security
 
+# Paused 2026-12-16: never configured. SNYK_TOKEN / SONAR_TOKEN were never added as repo secrets
+# (and sonar.organization is blank), so every run failed at login. To re-enable, add the
+# secret(s), then uncomment the push/pull_request triggers below. Manual runs still work.
 on:
-  push:
-    branches: ["master"]
-  pull_request:
-    branches: ["master"]
+  workflow_dispatch:
+  # push:
+  #   branches: ["master"]
+  # pull_request:
+  #   branches: ["master"]
 
 permissions:
   contents: read
