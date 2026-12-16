@@ -239,7 +239,7 @@ describe('test globals', () => {
 
 describe('strict', () => {
 	const STRICT = COMBOS['node-strict-prettier'];
-	const METRICS = ['complexity', 'max-depth', 'max-lines', 'max-statements', 'sonarjs/cognitive-complexity'];
+	const METRICS = ['complexity', 'import-x/max-dependencies', 'max-depth', 'max-lines', 'max-statements', 'sonarjs/cognitive-complexity'];
 	const level = (value) => (Array.isArray(value) ? value[0] : value);
 
 	it('lints JS, TS and a test file without crashing', async() => {

@@ -70,6 +70,7 @@ const decisionRules = {
 	'max-statements': ['warn', 40],
 	'max-lines': ['warn', { max: 800, skipBlankLines: true, skipComments: true }],
 	'max-depth': ['warn', 6],
+	'import-x/max-dependencies': ['warn', { ignoreTypeImports: true }],
 
 	// Milder naming: base's entries, plus no single-letter type parameters.
 	'@typescript-eslint/naming-convention': ['error', ...namingConvention, {

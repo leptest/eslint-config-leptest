@@ -375,7 +375,7 @@
 		],
 		"import-x/first": "error",
 		"import-x/max-dependencies": [
-			"error",
+			"warn",
 			{
 				"ignoreTypeImports": true
 			}
@@ -2115,7 +2115,7 @@
 		],
 		"import-x/first": "error",
 		"import-x/max-dependencies": [
-			"error",
+			"warn",
 			{
 				"ignoreTypeImports": true
 			}
@@ -3871,7 +3871,7 @@
 		],
 		"import-x/first": "error",
 		"import-x/max-dependencies": [
-			"error",
+			"warn",
 			{
 				"ignoreTypeImports": true
 			}
@@ -5715,7 +5715,7 @@
 		],
 		"import-x/first": "error",
 		"import-x/max-dependencies": [
-			"error",
+			"warn",
 			{
 				"ignoreTypeImports": true
 			}
@@ -7539,7 +7539,7 @@
 		],
 		"import-x/first": "error",
 		"import-x/max-dependencies": [
-			"error",
+			"warn",
 			{
 				"ignoreTypeImports": true
 			}
@@ -9338,7 +9338,7 @@
 		],
 		"import-x/first": "error",
 		"import-x/max-dependencies": [
-			"error",
+			"warn",
 			{
 				"ignoreTypeImports": true
 			}
